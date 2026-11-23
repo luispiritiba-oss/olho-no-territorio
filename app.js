@@ -19,6 +19,10 @@ function inPoly(x,y,rings){let c=false;for(const r of rings)if(inRing(x,y,r))c=!
 function segD(px,py,ax,ay,bx,by){const kx=KXf(py);const X=(px-ax)*kx,Y=(py-ay)*KY,U=(bx-ax)*kx,V=(by-ay)*KY;const L=U*U+V*V;let t=L?(X*U+Y*V)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(X-t*U,Y-t*V);}
 function lineD(x,y,paths){let m=1e9;for(const p of paths)for(let i=1;i<p.length;i++){const d=segD(x,y,p[i-1][0],p[i-1][1],p[i][0],p[i][1]);if(d<m)m=d;}return m;}
 function polyD(x,y,rings){if(inPoly(x,y,rings))return 0;let m=1e9;for(const r of rings)for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];const d=segD(x,y,a[0],a[1],b[0],b[1]);if(d<m)m=d;}return m;}
+function segX(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);const d1=o(a,b,c),d2=o(a,b,d),d3=o(c,d,a),d4=o(c,d,b);return ((d1>0)!==(d2>0))&&((d3>0)!==(d4>0));}
+function edgesOf(paths,closed){const E=[];for(const p of paths){const n=p.length;for(let i=closed?0:1;i<n;i++){const a=closed?p[i]:p[i-1],b=closed?p[(i+1)%n]:p[i];E.push([a,b,Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1])]);}}return E;}
+/* true se alguma aresta de A cruza alguma aresta de B (linha que atravessa o território sem ter vértice dentro dele) */
+function pathsCross(A,closedA,B,closedB){const EA=edgesOf(A,closedA),EB=edgesOf(B,closedB);for(const a of EA)for(const b of EB){if(a[3]<b[2]||a[2]>b[3]||a[5]<b[4]||a[4]>b[5])continue;if(segX(a[0],a[1],b[0],b[1]))return true;}return false;}
 function ptD(x,y,p){return Math.hypot((p[0]-x)*KXf(y),(p[1]-y)*KY);}
 function bbD(bb,x,y){const dx=x<bb.w?bb.w-x:(x>bb.e?x-bb.e:0),dy=y<bb.s?bb.s-y:(y>bb.n?y-bb.n:0);return Math.hypot(dx*KXf(y),dy*KY);}
 // lazy geometry: objects carry .g (encoded); rings decoded once on demand
@@ -53,6 +57,12 @@ const ENFASE = {
 };
 const enTxt = f => (ENFASE[f]||{txt:f||"Fase não informada."}).txt;
 const enCol = f => (ENFASE[f]||{c:"#9fb1f5"}).c;
+const faseCurta = f => ({"Operação":"em operação","Construção":"em obra","Construção não iniciada":"autorizado, obra não iniciada","DRO":"pedido de outorga na ANEEL (DRO)","Expansão planejada":"planejado"})[f]||String(f||"fase não informada").toLowerCase();
+const ltFase = l => l.plan?("planejada"+(l.ano?", previsão "+l.ano:"")):("existente"+(l.ano?", desde "+l.ano:""));
+const ltItemHTML=(l,tagH)=>`<div class="item">${tagH}<div><p class="what">${l.plan?"Linha de transmissão planejada":"Linha de transmissão existente"}: ${esc(l.name)}</p><p class="meta">${esc(ltFase(l))}${l.dono?" · "+esc(l.dono):""}</p>${l.plan?`<p class="plain">Prevista no planejamento da EPE. O traçado ainda pode mudar e precisa passar por licenciamento ambiental.</p>`:""}</div></div>`;
+const seItemHTML=(s,tagH)=>`<div class="item">${tagH}<div><p class="what">Subestação ${s.plan?"planejada":"existente"}: ${esc(s.name)}</p><p class="meta">${s.kv?esc(s.kv)+" kV":""}${s.ano&&s.ano!=="0"?" · "+(s.plan?"previsão ":"desde ")+esc(s.ano):""}${s.dono?" · "+esc(s.dono):""}</p></div></div>`;
+const ltTxt=l=>`${l.plan?"Linha planejada":"Linha existente"} ${l.name} (${ltFase(l)}${l.dono?"; "+l.dono:""})`;
+const seTxt=s=>`Subestação ${s.plan?"planejada":"existente"} ${s.name}${s.kv?" ("+s.kv+" kV)":""}`;
 /* nomes do CEFIR coletivo (INEMA/GeoBahia): "COMUNIDADE PAU FERRO" -> "Comunidade Pau Ferro" */
 function nomeBonito(n){n=String(n||"").replace(/\s+/g," ").trim();if(!n)return "";const low=new Set(["de","da","do","das","dos","e","em","na","no","nas","nos","a","o"]);
   return n.toLowerCase().split(" ").map((w,i)=>i&&low.has(w)?w:w.replace(/(^|[-/(])([a-zà-ü])/g,(m,a,b)=>a+b.toUpperCase())).join(" ");}
@@ -155,12 +165,19 @@ async function analyze(x,y,R){
   out.enR=en.filter(e=>e.d<=R); out.enNearest=en[0]||null;
   const lnear=arr=>{let best=null;for(const l of arr){const lb=bbD(l.bb,x,y);if(best&&lb>=best.d)continue;const d=lineD(x,y,l.r);if(!best||d<best.d)best=Object.assign({d},l);}return best;};
   out.lte=lnear(LTE); out.ltp=lnear(LTP);
+  out.ltR=[...LTE,...LTP].filter(l=>bbD(l.bb,x,y)<=R).map(l=>Object.assign({d:lineD(x,y,l.r)},l)).filter(l=>l.d<=R).sort((a,b)=>a.d-b.d);
+  out.seR=SE.filter(s=>bbD(s.bb,x,y)<=R).map(s=>Object.assign({d:ptD(x,y,s.p)},s)).filter(s=>s.d<=R).sort((a,b)=>a.d-b.d);
   out.se=SE.filter(s=>!s.plan).map(s=>Object.assign({d:ptD(x,y,s.p)},s)).sort((a,b)=>a.d-b.d)[0]||null;
   out.luAt=rasterAt("lu",x,y);
   const ls=rasterStats("lu",x,y,R); out.lu={tot:ls.tot,cls:[...ls.cnt.entries()].filter(([k])=>k<250).map(([k,n])=>({k,pct:n/ls.tot*100})).sort((a,b)=>b.pct-a.pct)};
   const cs=rasterStats("car",x,y,R); out.car={at:rasterAt("car",x,y),p1:cs.tot?(cs.cnt.get(1)||0)/cs.tot*100:null,
     coll:CARC.filter(c=>bbD(c.bb,x,y)<=R).map(c=>Object.assign({d:polyD(x,y,c.r)},c)).filter(c=>c.d<=R).sort((a,b)=>a.d-b.d),
     big:tiles.flatMap(t=>t.big).filter(b=>bbD(b.bb,x,y)<=R).map(b=>Object.assign({d:polyD(x,y,b.r)},b)).filter(b=>b.d<=R).sort((a,b)=>a.d-b.d)};
+  out.terrEn=[];{const seen=new Set();const homes=[...out.car.coll.filter(c=>c.tipo==="PCT"&&c.d===0&&c.st!=="CA").map(c=>({nm:c.nm||"CEFIR coletivo "+c.cod,r:c.r,bb:c.bb})),...out.terr.filter(t=>t.d===0&&t.kind!=="uc").map(t=>({nm:t.name,r:t.r,bb:t.bb}))];
+    for(const h of homes){const L=[...LTE,...LTP].filter(l=>bbOv(l.bb,h.bb)&&polyLineD(h.r,l.r)===0).map(l=>({k:"lt",o:l})),
+      E=[...EOLP.filter(e=>bbOv(e.bb,h.bb)&&polyPolyD(h.r,e.r)===0),...ENP.filter(e=>bbOv(e.bb,h.bb)&&inPoly(e.p[0],e.p[1],h.r))].map(e=>({k:"en",o:e})),
+      S=SE.filter(s=>bbOv(s.bb,h.bb)&&inPoly(s.p[0],s.p[1],h.r)).map(s=>({k:"se",o:s}));
+      for(const it of [...L,...E,...S]){const key=it.k+it.o.name;if(seen.has(key))continue;seen.add(key);out.terrEn.push(Object.assign({terr:h.nm},it));}}}
   for(const c of out.car.coll){ if(c.tipo==="PCT"&&c.st!=="CA"){await ensure(c.bb.w,c.bb.s,c.bb.e,c.bb.n);const s=rasterInPoly("car",c.r,c.bb);c.ovPct=s.tot?(s.cnt.get(1)||0)/s.tot*100:0;} }
   return out;
 }
@@ -449,14 +466,24 @@ function threatIndex(o){const C=[],A=[];const terr=o.mode==="terr",x=o.r,a=o.a;
   const subs=L=>[...new Set(L.map(m=>String(m.subs||"").toLowerCase()).filter(Boolean))].slice(0,4).join(", ");
   push(C,F(ex,L=>`Mineração: ${L.length} ${pl(L.length,"processo","processos")} com extração autorizada (lavra) ${terr?"sobre o território":"a até "+IDX.conflitoKm+" km"}${subs(L)?" ("+subs(L)+")":""}`));
   push(A,F(mo,L=>`Mineração: ${L.length} ${pl(L.length,"processo","processos")} em pesquisa, pedido ou oferta ${terr?"sobre o território":"a até "+IDX.ameacaKm+" km"}${subs(L)?" ("+subs(L)+")":""}`));
-  /* 2. energia */
-  const ens=terr?[...x.eolIn.map(e=>Object.assign({d:0},e)),...x.enNear]:a.enR,op=f=>f==="Operação"||f==="Construção",nm=L=>L.slice(0,3).map(e=>e.name).join(", ")+(L.length>3?"…":"");
-  push(C,F(ens.filter(e=>op(e.fase)&&e.d<=(terr?0:IDX.conflitoKm)),L=>`Energia: ${L.length} ${pl(L.length,"parque eólico ou solar","parques eólicos ou solares")} em operação ou obra ${terr?"dentro do território":"a até "+IDX.conflitoKm+" km"} (${nm(L)})`));
-  push(A,F(ens.filter(e=>(!op(e.fase)&&e.d<=(terr?0:IDX.ameacaKm))||(!terr&&op(e.fase)&&e.d>IDX.conflitoKm&&e.d<=IDX.ameacaKm)),L=>`Energia: ${L.length} ${pl(L.length,"projeto eólico ou solar","projetos eólicos ou solares")} planejado${pl(L.length,"","s")}, autorizado${pl(L.length,"","s")} ou próximo${pl(L.length,"","s")} ${terr?"dentro do território":"a até "+IDX.ameacaKm+" km"} (${nm(L)})`));
-  /* 3. linhas de transmissão */
-  const lte=terr?x.lte:a.lte,ltp=terr?x.ltp:a.ltp;
-  if(terr){if(lte&&lte.d===0)C.push(`Linha de transmissão existente cruza o território (${lte.name})`);if(ltp&&ltp.d===0)A.push(`Linha de transmissão planejada cruza o território (${ltp.name})`);}
-  else{if(lte&&lte.d<=IDX.conflitoKm)A.push(`Linha de transmissão existente a ${fmtKm(lte.d)} (${lte.name})`);if(ltp&&ltp.d<=IDX.ameacaKm)A.push(`Linha de transmissão planejada a ${fmtKm(ltp.d)} (${ltp.name})`);}
+  /* 2 e 3. energia: parques eólicos, usinas solares, linhas de transmissão e subestações, em qualquer fase (inclusive planejados) */
+  const lim=terr?0:IDX.conflitoKm,longe=e=>terr?(e.d?`, a ${fmtKm(e.d)} do território`:""):(e.d===0?", no ponto":`, a ${fmtKm(e.d)}`);
+  const nmAll=(L,f)=>L.slice(0,10).map(f).join("; ")+(L.length>10?`; e mais ${L.length-10}`:"");
+  const ens=terr?[...x.eolIn.map(e=>Object.assign({d:0},e)),...x.enNear,...(x.enProx||[])]:a.enR;
+  const enLab=e=>`${e.tipo==="UFV"?"usina solar":"parque eólico"} ${e.name} (${faseCurta(e.fase)}${e.mw?", "+fmtN(e.mw,1)+" MW":""}${longe(e)})`;
+  const enC=ens.filter(e=>e.d<=lim),enA=ens.filter(e=>e.d>lim&&e.d<=IDX.ameacaKm);
+  push(C,F(enC,L=>`Energia eólica ou solar ${terr?"dentro do território":"a até "+IDX.conflitoKm+" km"} (${L.length}): ${nmAll(L,enLab)}`));
+  push(A,F(enA,L=>`Energia eólica ou solar a até ${IDX.ameacaKm} km ${terr?"do território":"do ponto"} (${L.length}): ${nmAll(L,enLab)}`));
+  const lts=terr?(x.lt||[x.lte,x.ltp].filter(Boolean)):(a.ltR||[a.lte,a.ltp].filter(Boolean));
+  const ltLab=l=>`${l.name} (${ltFase(l)}${longe(l)})`;
+  const ltC=lts.filter(l=>l.d<=lim),ltA=lts.filter(l=>l.d>lim&&l.d<=IDX.ameacaKm);
+  push(C,F(ltC,L=>`Linha de transmissão ${terr?(L.length>1?"cruzando o território":"cruza o território"):"a até "+IDX.conflitoKm+" km"} (${L.length}): ${nmAll(L,ltLab)}`));
+  push(A,F(ltA,L=>`Linha de transmissão a até ${IDX.ameacaKm} km ${terr?"do território":"do ponto"} (${L.length}): ${nmAll(L,ltLab)}`));
+  if(!terr&&a.terrEn&&a.terrEn.length){const near=new Set([...enC,...ltC].map(e=>e.name));const L=a.terrEn.filter(t=>!near.has(t.o.name));
+    if(L.length)C.push(`Energia no território onde está o ponto (${L.length}): `+nmAll(L,t=>`${t.k==="lt"?ltTxt(t.o).replace(/^Linha/,"linha"):t.k==="se"?seTxt(t.o).replace(/^S/,"s"):(t.o.tipo==="UFV"?"usina solar ":"parque eólico ")+t.o.name+" ("+faseCurta(t.o.fase)+")"} atravessa ${t.terr}`));}
+  const ses=terr?(x.se||[]):(a.seR||[]),seLab=s=>`${s.name}${s.kv?" "+s.kv+" kV":""} (${s.plan?"planejada":"existente"}${longe(s)})`;
+  push(C,F(ses.filter(s=>s.d<=lim),L=>`Subestação de energia ${terr?"dentro do território":"a até "+IDX.conflitoKm+" km"} (${L.length}): ${nmAll(L,seLab)}`));
+  push(A,F(ses.filter(s=>s.d>lim&&s.d<=IDX.ameacaKm),L=>`Subestação de energia a até ${IDX.ameacaKm} km ${terr?"do território":"do ponto"} (${L.length}): ${nmAll(L,seLab)}`));
   /* 4. perda de vegetação nativa */
   const vl=vegLoss(terr?x.series:a.series);
   if(vl&&vl.pp>IDX.perdaConflito)C.push(`Desmatamento: perda de ${fmtN(vl.pp,1)} pontos percentuais de vegetação nativa entre ${vl.de} e ${vl.ate} (MapBiomas)`);
@@ -468,7 +495,7 @@ function threatIndex(o){const C=[],A=[];const terr=o.mode==="terr",x=o.r,a=o.a;
   const base=C.length?2:A.length?1:0,rc=rcomIn(o);
   rc.forEach(g=>(g.tipo==="conflito"?C:A).push(`Registro comunitário de ${g.tipo==="conflito"?"conflito":"ameaça"} (${new Date(g.criadoEm).toLocaleDateString("pt-BR")}): ${g.desc}`));
   const nivel=C.length?2:A.length?1:0;
-  return {nivel,label:NIVEIS[nivel].n,nivelBases:base,conflito:C,ameaca:A,registros:rc.length,perdaVeg:vl?+vl.pp.toFixed(1):null,versao:"v2 (bases + registro comunitário)"};}
+  return {nivel,label:NIVEIS[nivel].n,nivelBases:base,conflito:C,ameaca:A,registros:rc.length,perdaVeg:vl?+vl.pp.toFixed(1):null,versao:"v3 (energia em qualquer fase = conflito)"};}
 function idxHTML(I,id){const N=NIVEIS[I.nivel];return `<section class="blk idx" id="${id}" style="--k:${N.c}"><h3>Conflito e ameaça territorial</h3>
   <div class="idxbadge" style="background:${N.c}"><b>${esc(I.label)}</b></div>
   ${I.conflito.length?`<p class="label">Qual conflito</p><ul class="idxl">${I.conflito.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
@@ -479,7 +506,7 @@ function idxHTML(I,id){const N=NIVEIS[I.nivel];return `<section class="blk idx" 
    <label>A comunidade relata<select data-rctipo><option value="conflito">Conflito</option><option value="ameaca">Ameaça</option></select></label>
    <label>Descreva qual é o conflito ou a ameaça<textarea data-rcdesc maxlength="600" rows="3" placeholder="Ex.: fazendeiro cercou a área de solta do fundo de pasto"></textarea></label>
    <button type="button" class="btn sm primary" data-rcsend>Salvar registro comunitário</button><p class="msg" data-rcmsg role="status"></p></details>
-  <p class="hintsmall">Critérios das bases: conflito = mineração com lavra autorizada ou parque eólico/solar em operação ou obra a até ${IDX.conflitoKm} km (ou dentro do território), linha de transmissão existente cruzando o território, perda de vegetação nativa acima de ${IDX.perdaConflito} pontos em ${IDX.anosPerda} anos, ponto dentro de unidade de conservação de proteção integral (parque, estação ecológica, reserva biológica, monumento natural, refúgio de vida silvestre) ou território sobreposto a ela. Ameaça = processos minerários e projetos de energia a até ${IDX.ameacaKm} km (ou dentro do território), linha planejada, perda de vegetação de ${IDX.perdaAmeaca} a ${IDX.perdaConflito} pontos. Os registros comunitários dos últimos ${IDX.mesesRegistro} meses também contam.</p></section>`;}
+  <p class="hintsmall">Critérios das bases: conflito = mineração com lavra autorizada a até ${IDX.conflitoKm} km (ou sobre o território); parque eólico, usina solar, linha de transmissão ou subestação em qualquer fase (em operação, em obra, autorizado ou planejado) a até ${IDX.conflitoKm} km do ponto ou dentro do território; perda de vegetação nativa acima de ${IDX.perdaConflito} pontos em ${IDX.anosPerda} anos, ponto dentro de unidade de conservação de proteção integral (parque, estação ecológica, reserva biológica, monumento natural, refúgio de vida silvestre) ou território sobreposto a ela. Ameaça = processos minerários em pesquisa ou pedido a até ${IDX.ameacaKm} km (ou sobre o território), empreendimentos de energia a até ${IDX.ameacaKm} km do ponto ou do território, perda de vegetação de ${IDX.perdaAmeaca} a ${IDX.perdaConflito} pontos. Os registros comunitários dos últimos ${IDX.mesesRegistro} meses também contam.</p></section>`;}
 function wireIdx(id,I,ctx,redo){const el=$(id);if(!el)return;const b=el.querySelector("[data-rcsend]");if(!b)return;b.onclick=async()=>{const m=el.querySelector("[data-rcmsg]"),tp=el.querySelector("[data-rctipo]").value,desc=el.querySelector("[data-rcdesc]").value.trim().slice(0,600);
   if(desc.length<5){m.textContent="Descreva qual é o conflito ou a ameaça.";return;}
   const c=ctx(),nv=tp==="conflito"?2:1,g={id:uid(),tipo:tp,desc,lat:c.lat??null,lon:c.lon??null,terrId:c.territorioId||"",criadoEm:new Date().toISOString()};
@@ -547,9 +574,10 @@ function render(a){
   h+=`<section class="blk"><h3>Energia</h3>`;
   if(a.enR.length){h+=a.enR.slice(0,6).map(e=>`<div class="item">${tag(e.d)}<div><p class="what">${e.tipo==="UFV"?"Usina solar":"Parque eólico"} ${esc(e.name)}${e.mw?" · "+fmtN(e.mw,1)+" MW":""}</p><p class="plain">${esc(enTxt(e.fase))}</p></div></div>`).join("");if(a.enR.length>6)h+=`<p class="empty">E mais ${a.enR.length-6} no raio.</p>`;}
   else h+=`<p class="empty">Nenhum parque eólico ou usina solar a até ${a.R} km.${a.enNearest?` O mais próximo: ${esc(a.enNearest.name)} (${a.enNearest.tipo==="UFV"?"solar":"eólico"}), a ${fmtKm(a.enNearest.d)}.`:""}</p>`;
-  if(a.lte)h+=`<div class="item">${tag(a.lte.d)}<div><p class="what">Linha de transmissão existente mais próxima</p><p class="meta">${esc(a.lte.name)}${a.lte.ano?" · desde "+a.lte.ano:""}</p></div></div>`;
-  if(a.ltp)h+=`<div class="item">${tag(a.ltp.d)}<div><p class="what">Linha de transmissão planejada mais próxima</p><p class="meta">${esc(a.ltp.name)}${a.ltp.ano?" · previsão "+a.ltp.ano:""}</p><p class="plain">Prevista no planejamento da EPE. O traçado ainda pode mudar e precisa passar por licenciamento ambiental.</p></div></div>`;
-  if(a.se)h+=`<div class="item">${tag(a.se.d)}<div><p class="what">Subestação mais próxima</p><p class="meta">${esc(a.se.name)} · ${esc(a.se.kv)} kV</p></div></div>`;
+  if(a.ltR&&a.ltR.length)h+=`<p class="aph">Linhas de transmissão a até ${a.R} km <span>(${a.ltR.length})</span></p>`+a.ltR.map(l=>ltItemHTML(l,tag(l.d))).join("");
+  else{h+=`<p class="empty">Nenhuma linha de transmissão, existente ou planejada, a até ${a.R} km.</p>`;[a.lte,a.ltp].filter(Boolean).forEach(l=>{h+=ltItemHTML(l,tag(l.d)).replace(': '+esc(l.name),' mais próxima: '+esc(l.name));});}
+  if(a.seR&&a.seR.length)h+=`<p class="aph">Subestações a até ${a.R} km <span>(${a.seR.length})</span></p>`+a.seR.map(s=>seItemHTML(s,tag(s.d))).join("");
+  else if(a.se)h+=seItemHTML(a.se,tag(a.se.d)).replace("Subestação existente:","Subestação mais próxima:");
   h+=`</section>`;
   // territories
   h+=`<section class="blk"><h3>Áreas protegidas, povos e comunidades</h3>`;
@@ -690,9 +718,10 @@ async function makePDF(a){const pm=$("pdfmsg");if(!window.jspdf){pm.textContent=
     T("O que significa cada fase:",9.5,"bold");[...new Set(all.map(m=>m.fase))].forEach(f=>T(`• ${f}: ${(FASE[f]||{}).txt||""}`,8.5));}
   H2("Energia (EPE/ANEEL)");if(a.enR.length)a.enR.forEach(e=>T(`${e.d===0?"NO PONTO":"a "+fmtKm(e.d)} | ${e.tipo==="UFV"?"Solar":"Eólica"} ${e.name}${e.mw?" | "+fmtN(e.mw,1)+" MW":""} | ${e.fase}: ${enTxt(e.fase)}`,9.5));
   else T(`Nenhum parque eólico ou usina solar a até ${a.R} km.${a.enNearest?` Mais próximo: ${a.enNearest.name}, a ${fmtKm(a.enNearest.d)}.`:""}`);
-  if(a.lte)T(`Linha de transmissão existente mais próxima: ${a.lte.name}, a ${fmtKm(a.lte.d)}.`,9.5);
-  if(a.ltp)T(`Linha planejada mais próxima: ${a.ltp.name}${a.ltp.ano?" (previsão "+a.ltp.ano+")":""}, a ${fmtKm(a.ltp.d)}. O traçado ainda pode mudar.`,9.5);
-  if(a.se)T(`Subestação mais próxima: ${a.se.name} (${a.se.kv} kV), a ${fmtKm(a.se.d)}.`,9.5);
+  if(a.ltR&&a.ltR.length){T(`Linhas de transmissão a até ${a.R} km (${a.ltR.length}):`,9.5,"bold");a.ltR.forEach(l=>T(`${l.d===0?"NO PONTO":"a "+fmtKm(l.d)} | ${ltTxt(l)}`,9.5));if(a.ltR.some(l=>l.plan))T("Linhas planejadas estão previstas no planejamento da EPE; o traçado ainda pode mudar e precisa passar por licenciamento ambiental.",8.5,"italic",[70,78,72]);}
+  else{T(`Nenhuma linha de transmissão, existente ou planejada, a até ${a.R} km.`,9.5);[a.lte,a.ltp].filter(Boolean).forEach(l=>T(`Mais próxima: ${ltTxt(l)}, a ${fmtKm(l.d)}.`,9.5));}
+  if(a.seR&&a.seR.length){T(`Subestações a até ${a.R} km (${a.seR.length}):`,9.5,"bold");a.seR.forEach(s=>T(`a ${fmtKm(s.d)} | ${seTxt(s)}`,9.5));}
+  else if(a.se)T(`Subestação mais próxima: ${a.se.name} (${a.se.kv} kV), a ${fmtKm(a.se.d)}.`,9.5);
   H2("Áreas protegidas, povos e comunidades");if(a.terr.length)apPDF(T,a.terr,t=>t.d===0?"NO PONTO":"a "+fmtKm(t.d));else T(`Nenhuma a até ${a.R} km.${a.terrNearest?` Mais próxima: ${a.terrNearest.name} (${a.terrNearest.lab}), a ${fmtKm(a.terrNearest.d)}.`:""}`);
   T(a.sa.length?`Sítios arqueológicos no raio: ${a.sa.length} (mais próximo: ${a.sa[0].name}, a ${fmtKm(a.sa[0].d)}).`:"Nenhum sítio arqueológico cadastrado no raio.",9.5);
   H2("CAR / CEFIR (SICAR)");T((a.car.at?"Há imóvel rural do CAR declarado sobre o ponto":"Nenhum imóvel rural do CAR declarado sobre o ponto")+(a.car.live?" (consulta ao SICAR no momento do relatório).":" (cópia guardada no app; sem confirmação no SICAR)."),10,"bold");
@@ -777,8 +806,8 @@ function startTerritory(t){curT=Object.assign({saved:false},t);curT.bb=bboxR(cur
   $("terrPanel").scrollIntoView({behavior:"smooth",block:"nearest"});}
 const bbOv=(a,b)=>!(a.e<b.w||a.w>b.e||a.n<b.s||a.s>b.n);
 function areaHa(rings){let tot=0;const kx=KXf((bboxR(rings).s+bboxR(rings).n)/2);for(const r of rings){let s=0;for(let i=0;i<r.length-1;i++)s+=(r[i][0]*kx)*(r[i+1][1]*KY)-(r[i+1][0]*kx)*(r[i][1]*KY);tot+=s/2;}return Math.abs(tot)*100;}
-function polyLineD(rings,paths){let m=1e9;for(const p of paths)for(const [x,y] of p){const d=polyD(x,y,rings);if(d<m)m=d;if(m===0)return 0;}for(const r of rings)for(const [x,y] of r){const d=lineD(x,y,paths);if(d<m)m=d;}return m;}
-function polyPolyD(a,b){let m=1e9;for(const r of b)for(const [x,y] of r){const d=polyD(x,y,a);if(d<m)m=d;if(m===0)return 0;}for(const r of a)for(const [x,y] of r){const d=polyD(x,y,b);if(d<m)m=d;if(m===0)return 0;}return m;}
+function polyLineD(rings,paths){let m=1e9;if(pathsCross(rings,true,paths,false))return 0;for(const p of paths)for(const [x,y] of p){const d=polyD(x,y,rings);if(d<m)m=d;if(m===0)return 0;}for(const r of rings)for(const [x,y] of r){const d=lineD(x,y,paths);if(d<m)m=d;}return m;}
+function polyPolyD(a,b){let m=1e9;if(pathsCross(a,true,b,true))return 0;for(const r of b)for(const [x,y] of r){const d=polyD(x,y,a);if(d<m)m=d;if(m===0)return 0;}for(const r of a)for(const [x,y] of r){const d=polyD(x,y,b);if(d<m)m=d;if(m===0)return 0;}return m;}
 async function analyzeTerritory(t){
   const Rg=t.rings,bb=bboxR(Rg);if((bb.e-bb.w)>3||(bb.n-bb.s)>3)throw new Error("O território é grande demais para esta versão (mais de 3 graus).");
   const tiles=await ensure(bb.w-0.1,bb.s-0.1,bb.e+0.1,bb.n+0.1);
@@ -802,8 +831,13 @@ async function analyzeTerritory(t){
   const cs=rasterInPoly("car",Rg,bb);res.car={pct:cs.tot?(cs.cnt.get(1)||0)/cs.tot*100:0,ha:cs.tot?(cs.cnt.get(1)||0)/cs.tot*res.area:0,big:list(mBig,BIGS),coll:list(mColl,CARC)};
   const ls=rasterInPoly("lu",Rg,bb);res.lu=[...ls.cnt.entries()].filter(([k])=>k<250).map(([k,n])=>({k,pct:n/ls.tot*100})).sort((a,b)=>b.pct-a.pct);
   const inE=new Set([...mEP.keys()].map(i=>EOLP[i]));
-  res.enNear=[...EOLP.filter(e=>!inE.has(e)&&bbOv(e.bb,{w:bb.w-0.12,e:bb.e+0.12,s:bb.s-0.12,n:bb.n+0.12})).map(e=>Object.assign({d:polyPolyD(Rg,e.r)},e)),
-    ...ENP.filter(e=>bbOv(e.bb,{w:bb.w-0.12,e:bb.e+0.12,s:bb.s-0.12,n:bb.n+0.12})).map(e=>Object.assign({d:polyD(e.p[0],e.p[1],Rg)},e))].filter(e=>e.d===0).sort((a,b)=>a.d-b.d);
+  const padB={w:bb.w-IDX.ameacaKm/kx-0.01,e:bb.e+IDX.ameacaKm/kx+0.01,s:bb.s-IDX.ameacaKm/KY-0.01,n:bb.n+IDX.ameacaKm/KY+0.01};
+  const enAll=[...EOLP.filter(e=>!inE.has(e)&&bbOv(e.bb,padB)).map(e=>Object.assign({d:polyPolyD(Rg,e.r)},e)),
+    ...ENP.filter(e=>bbOv(e.bb,padB)).map(e=>Object.assign({d:polyD(e.p[0],e.p[1],Rg)},e))].sort((a,b)=>a.d-b.d);
+  res.enNear=enAll.filter(e=>e.d===0);res.enProx=enAll.filter(e=>e.d>0&&e.d<=IDX.ameacaKm);
+  res.lt=[...LTE,...LTP].filter(l=>bbOv(l.bb,padB)).map(l=>Object.assign({d:polyLineD(Rg,l.r)},l)).filter(l=>l.d<=IDX.ameacaKm).sort((a,b)=>a.d-b.d);
+  res.ltIn=res.lt.filter(l=>l.d===0);
+  res.se=SE.filter(s=>bbOv(s.bb,padB)).map(s=>Object.assign({d:polyD(s.p[0],s.p[1],Rg)},s)).filter(s=>s.d<=IDX.ameacaKm).sort((a,b)=>a.d-b.d);
   const near=(arr)=>{let best=null;const cx=(bb.w+bb.e)/2,cy=(bb.s+bb.n)/2;const cand=arr.map(l=>({l,lb:bbD(l.bb,cx,cy)})).sort((a,b)=>a.lb-b.lb).slice(0,25);for(const {l} of cand){const d=polyLineD(Rg,l.r);if(!best||d<best.d)best=Object.assign({d},l);}return best;};
   res.lte=near(LTE);res.ltp=near(LTP);
   res.sa=SA.filter(s=>bbOv(s.bb,bb)&&inPoly(s.p[0],s.p[1],Rg));res.inBA=[[bb.w,bb.s],[bb.e,bb.n],[(bb.w+bb.e)/2,(bb.s+bb.n)/2]].every(([x,y])=>inBahia(x,y));
@@ -811,11 +845,11 @@ async function analyzeTerritory(t){
   res.carP=navigator.onLine?carListPoly(Rg,bb,t.cod||"").catch(e=>({err:e.message||"sem resposta"})):Promise.resolve({err:"offline"});
   return res;}
 function renderTerritory(r){const t=r.t,out=$("out"),d=r.when.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
-  const ltIn=[r.lte,r.ltp].filter(l=>l&&l.d===0);
+  const ltIn=r.ltIn||[r.lte,r.ltp].filter(l=>l&&l.d===0);
   const chips=[{k:r.car.pct>=30?"in":(r.car.pct>0?"near":"none"),b:pf(r.car.pct),t:"do território com imóvel individual do CAR declarado"},
     {k:r.min.length?(r.stage.ex||r.stage.px?"in":"near"):"none",b:r.min.length,t:r.min.length?`processo${r.min.length>1?"s":""} de mineração sobre ${pf(r.minPct)} do território`:"sem processo de mineração sobre o território"},
     {k:(r.eolIn.length+r.enNear.length)?"in":"none",b:r.eolIn.length+r.enNear.length,t:(r.eolIn.length+r.enNear.length)?"projeto eólico ou solar dentro do território":"sem projeto eólico ou solar dentro do território"},
-    {k:ltIn.length?"in":"none",b:ltIn.length?"Sim":"Não",t:ltIn.length?"linha de transmissão cruza o território":"nenhuma linha de transmissão cruza o território"}];
+    {k:ltIn.length?"in":"none",b:ltIn.length||"Não",t:ltIn.length?(ltIn.length>1?"linhas de transmissão cruzam o território":"linha de transmissão cruza o território"):"nenhuma linha de transmissão cruza o território"}];
   let h=`<div class="rep"><div class="head"><h2>${esc(t.name)}</h2><div style="color:var(--mute);font-size:14px">${esc(t.tipo||"")} · ${fmtN(r.area,1)} ha · ${r.mun.length?esc(r.mun.join(", "))+" (BA)":"município não identificado"}${t.cod?" · "+esc(t.cod):""} · ${d}</div>
     <div style="color:var(--mute);font-size:13px">Origem do limite: ${t.origem==="SICAR"?"cadastro coletivo no SICAR/CEFIR":t.origem==="desenho"?"desenhado no mapa":t.origem==="base"?"base oficial guardada no app ("+esc(t.fonte||"FUNAI/INCRA/ICMBio")+")":"arquivo enviado"}${t.saved?" · salvo no projeto":""}</div></div>
     ${r.inBA?"":`<p class="warnbox">Parte do território pode estar fora da Bahia. Os resultados valem só para a parte coberta pelos dados.</p>`}
@@ -835,8 +869,11 @@ function renderTerritory(r){const t=r.t,out=$("out"),d=r.when.toLocaleDateString
   r.eolIn.forEach(e=>{h+=`<div class="item"><span class="tag in">${pf(e.pct)}</span><div><p class="what">Parque eólico ${esc(e.name)} · ${fmtN(e.mw,1)} MW</p><p class="plain">${esc(enTxt(e.fase))}</p></div></div>`;});
   r.enNear.forEach(e=>{h+=`<div class="item"><span class="tag in">Dentro</span><div><p class="what">${e.tipo==="UFV"?"Usina solar":"Parque eólico"} ${esc(e.name)}${e.mw?" · "+fmtN(e.mw,1)+" MW":""}</p><p class="meta">${esc(enTxt(e.fase))}</p></div></div>`;});
   if(!r.eolIn.length&&!r.enNear.length)h+=`<p class="empty">Nenhum parque eólico ou usina solar dentro do território.</p>`;
-  ltIn.forEach(l=>{h+=`<div class="item"><span class="tag in">Cruza</span><div><p class="what">${l.plan?"Linha de transmissão planejada":"Linha de transmissão existente"}</p><p class="meta">${esc(l.name)}${l.ano?(l.plan?" · previsão ":" · desde ")+l.ano:""}</p></div></div>`;});
+  ltIn.forEach(l=>{h+=ltItemHTML(l,`<span class="tag in">Cruza</span>`);});
   if(!ltIn.length)h+=`<p class="empty">Nenhuma linha de transmissão, existente ou planejada, cruza o território.</p>`;
+  (r.se||[]).filter(s=>s.d===0).forEach(s=>{h+=seItemHTML(s,`<span class="tag in">Dentro</span>`);});
+  const prox=[...(r.enProx||[]).map(e=>({e})),...(r.lt||[]).filter(l=>l.d>0).map(l=>({l})),...(r.se||[]).filter(s=>s.d>0).map(s=>({s}))];
+  if(prox.length){h+=`<p class="aph">Perto do território (até ${IDX.ameacaKm} km) <span>(${prox.length})</span></p>`;prox.forEach(({e,l,s})=>{if(e)h+=`<div class="item">${tag(e.d)}<div><p class="what">${e.tipo==="UFV"?"Usina solar":"Parque eólico"} ${esc(e.name)}${e.mw?" · "+fmtN(e.mw,1)+" MW":""}</p><p class="meta">${esc(enTxt(e.fase))}</p></div></div>`;else if(l)h+=ltItemHTML(l,tag(l.d));else h+=seItemHTML(s,tag(s.d));});}
   h+=`</section><section class="blk"><h3>Áreas protegidas, povos e comunidades</h3>`;
   const TT=[...r.uc,...r.ti,...r.qu,...r.as];
   h+=TT.length?apHTML(TT,x=>`<span class="tag in">${pf(x.pct)}</span>`,x=>`cerca de ${fmtN(x.ha)} ha em comum (${pf(x.pct)} do território)`):`<p class="empty">Nenhuma sobreposição com unidades de conservação, terras indígenas, territórios quilombolas ou assentamentos do INCRA.</p>`;
@@ -872,7 +909,10 @@ async function makeTerrPDF(r){const pm=$("tpdfmsg");if(!window.jspdf){pm.textCon
   H2("Energia (EPE/ANEEL)");r.eolIn.forEach(e=>T(`SOBRE O TERRITÓRIO (${P(e.pct)}): ${e.name}, ${fmtN(e.mw,1)} MW, ${e.fase}. ${enTxt(e.fase)}`,9.5));
   r.enNear.forEach(e=>T(`DENTRO DO TERRITÓRIO: ${e.tipo==="UFV"?"usina solar":"parque eólico"} ${e.name}${e.mw?", "+fmtN(e.mw,1)+" MW":""}, ${e.fase}.`,9.5));
   if(!r.eolIn.length&&!r.enNear.length)T("Nenhum parque eólico ou usina solar dentro do território.");
-  const ltIn=[r.lte,r.ltp].filter(l=>l&&l.d===0);ltIn.forEach(l=>T(`${l.plan?"Linha planejada":"Linha de transmissão"} cruza o território: ${l.name}.`,9.5));if(!ltIn.length)T("Nenhuma linha de transmissão, existente ou planejada, cruza o território.",9.5);
+  const ltIn=r.ltIn||[r.lte,r.ltp].filter(l=>l&&l.d===0);if(ltIn.length){T(`Linhas de transmissão que cruzam o território (${ltIn.length}):`,9.5,"bold");ltIn.forEach(l=>T(`CRUZA O TERRITÓRIO | ${ltTxt(l)}`,9.5));if(ltIn.some(l=>l.plan))T("Linhas planejadas estão previstas no planejamento da EPE; o traçado ainda pode mudar e precisa passar por licenciamento ambiental.",8.5,"italic",[70,78,72]);}else T("Nenhuma linha de transmissão, existente ou planejada, cruza o território.",9.5);
+  (r.se||[]).filter(s=>s.d===0).forEach(s=>T(`DENTRO DO TERRITÓRIO | ${seTxt(s)}`,9.5));
+  const proxP=[...(r.enProx||[]).map(e=>`a ${fmtKm(e.d)} | ${e.tipo==="UFV"?"Usina solar":"Parque eólico"} ${e.name}${e.mw?", "+fmtN(e.mw,1)+" MW":""}, ${e.fase}`),...(r.lt||[]).filter(l=>l.d>0).map(l=>`a ${fmtKm(l.d)} | ${ltTxt(l)}`),...(r.se||[]).filter(s=>s.d>0).map(s=>`a ${fmtKm(s.d)} | ${seTxt(s)}`)];
+  if(proxP.length){T(`Perto do território (até ${IDX.ameacaKm} km):`,9.5,"bold");proxP.forEach(t=>T(t,9.5));}
   H2("Áreas protegidas, povos e comunidades");const TT=[...r.uc,...r.ti,...r.qu,...r.as];
   if(TT.length)apPDF(T,TT,x=>P(x.pct)+" do território");else T("Nenhuma sobreposição.");
   T(r.sa.length?`${r.sa.length} sítio(s) arqueológico(s) dentro do território.`:"Nenhum sítio arqueológico cadastrado dentro do território.",9.5);
@@ -884,7 +924,7 @@ async function makeTerrPDF(r){const pm=$("tpdfmsg");if(!window.jspdf){pm.textCon
   if(!t.saved)await saveTerritory(t,r);const sent=sendReport(blob,fname,{tipoRelatorio:"territorio",territorioId:t.id||"",nome:t.name,tipo:t.tipo||"",cod:t.cod||"",titularInformado:t.dono||"",areaHa:+r.area.toFixed(1),municipios:r.mun,resumo:terrSummary(r),indice:idxData(r.idx),...mbxData(r),conflitoRelatado:!!t.conflito,carSobrepostos:r.carL?r.carL.list.filter(c=>c.cod!==t.cod).map(c=>c.cod+" ("+(c.pct<1?"<1":Math.round(c.pct))+"%)"):[]});
   savePDF(blob,fname).then(async m=>{pm.textContent=m+" "+(await sent);}).catch(async()=>pm.textContent="Não foi possível baixar o PDF. "+(await sent));}
 /* ---------- cadastro da pessoa, banco local e envio para o Google Drive ---------- */
-const VER="1.9.2";
+const VER="1.9.3";
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
@@ -1008,7 +1048,7 @@ async function cacheAll(){const b=$("offbtn"),m=$("offmsg");if(!("caches" in win
 async function saveTerritory(t,r){
   const id=t.id||uid();const feat={type:"Feature",properties:{nome:t.name,tipo:t.tipo||"",cod:t.cod||"",origem:t.origem,areaHa:+r.area.toFixed(1)},geometry:{type:"MultiPolygon",coordinates:t.rings.map(x=>[x])}};
   const resumo={carPct:+r.car.pct.toFixed(1),carHa:Math.round(r.car.ha),grandesImoveis:r.car.big.map(b=>b.cod+" ("+Math.round(b.pct)+"%)"),processosMinerarios:r.min.length,mineracaoPct:+r.minPct.toFixed(1),
-    processos:r.min.slice(0,40).map(m=>`${m.proc} ${m.subs} – ${m.fase} (${Math.round(m.pct)}%)`),eolicasSobre:r.eolIn.map(e=>e.name),energiaAte10km:r.enNear.length,
+    processos:r.min.slice(0,40).map(m=>`${m.proc} ${m.subs} – ${m.fase} (${Math.round(m.pct)}%)`),eolicasSobre:r.eolIn.map(e=>e.name),energiaAte10km:r.enNear.length,energiaDentro:[...r.eolIn,...r.enNear].map(e=>`${e.name} (${e.tipo==='UFV'?'solar':'eólica'}, ${e.fase})`),linhasCruzam:(r.ltIn||[]).map(l=>`${l.name} (${ltFase(l)})`),subestacoesDentro:(r.se||[]).filter(s=>s.d===0).map(s=>s.name),
     linhaMaisProximaKm:r.lte?+r.lte.d.toFixed(2):null,carAoVivo:!!r.car.live,indice:idxData(threatIndex({mode:"terr",r})),areasProtegidas:[...r.uc,...r.ti,...r.qu,...r.as].map(x=>x.name+" ("+Math.round(x.pct)+"%)"),usoTerra:r.lu.slice(0,6).map(c=>luName(LEG[c.k][0])+" "+Math.round(c.pct)+"%")};
   const rec={id,nome:t.name,tipo:t.tipo||"",cod:t.cod||"",dono:t.dono||"",conflito:!!t.conflito,origem:t.origem,areaHa:+r.area.toFixed(1),mun:r.mun,rings:t.rings,criadoEm:new Date().toISOString(),enviado:false};
   try{await enqueue("territorio",{localId:id,nome:rec.nome,tipo:rec.tipo,cod:rec.cod,titularInformado:t.dono||"",conflitoRelatado:!!t.conflito,origem:rec.origem,areaHa:rec.areaHa,municipios:r.mun,geojson:feat,resumo});}
@@ -1071,14 +1111,14 @@ function renderRList(){const l=$("rlist");if(!REGS.length){l.innerHTML=`<p class
   l.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>delBtn(b,()=>{REGS=REGS.filter(x=>x.id!==b.dataset.rd);saveLists();renderRList();draw();rsay("Tirado da lista do celular. A cópia enviada continua no banco de dados.");}));}
 function consultaData(a,CL){CL=CL||a.carL;return {tipoRelatorio:"ponto",lat:+a.y.toFixed(6),lon:+a.x.toFixed(6),raioKm:a.R,municipio:a.mun||"",origemPonto:sel&&sel.how||"",resumo:summary(a).map(s=>s.b+" "+s.t),
     processosMinerarios:[...a.minIn,...a.minNear].slice(0,60).map(x=>`${x.proc} ${x.subs} – ${x.fase} (${x.d===0?"no ponto":fmtKm(x.d)})`),
-    energia:a.enR.map(e=>`${e.name} (${e.fase}, ${fmtKm(e.d)})`),areasProtegidas:a.terr.map(t=>`${t.lab}: ${t.name} (${t.d===0?"no ponto":fmtKm(t.d)})`),
+    energia:a.enR.map(e=>`${e.name} (${e.fase}, ${fmtKm(e.d)})`),linhasTransmissao:(a.ltR||[]).map(l=>`${l.name} (${ltFase(l)}, ${fmtKm(l.d)})`),subestacoes:(a.seR||[]).map(s=>`${s.name} (${s.plan?'planejada':'existente'}, ${fmtKm(s.d)})`),areasProtegidas:a.terr.map(t=>`${t.lab}: ${t.name} (${t.d===0?"no ponto":fmtKm(t.d)})`),
     car:{noPonto:!!a.car.at,pctRaio:a.car.p1!=null?Math.round(a.car.p1):null,coletivos:a.car.coll.map(c=>c.cod),grandes:a.car.big.length},
     usoNoPonto:a.luAt!=null&&a.luAt<250?luName(LEG[a.luAt][0]):"",
     carCompleto:CL&&CL.list?{total:CL.list.length,noPonto:CL.list.filter(c=>c.d===0).map(c=>c.cod),codigos:CL.list.slice(0,400).map(c=>c.cod+" ("+c.tipo+", "+Math.round(c.area)+" ha)")}:null,
     cefirColetivoNoPonto:pctAt(a).map(c=>c.cod),...mbxData(a),
     serie:a.series?a.series.byYear.filter(b=>b.yr%5===0).map(b=>`${b.yr}: nativa ${Math.round(b.g.nat)}%, agropecuária ${Math.round(b.g.agr)}%`):null,indice:idxData(threatIndex({mode:"pt",a}))};}
 function terrSummary(r){return [`CAR individual: ${Math.round(r.car.pct)}% do território`,`Mineração: ${r.min.length} processo(s) sobre ${Math.round(r.minPct)}%`,
-  `Energia dentro: ${r.eolIn.length+r.enNear.length}`,`Linha de transmissão cruza: ${[r.lte,r.ltp].some(l=>l&&l.d===0)?"sim":"não"}`,
+  `Energia dentro: ${r.eolIn.length+r.enNear.length}`,`Linha de transmissão cruza: ${(r.ltIn||[]).length?(r.ltIn.map(l=>l.name+' ('+ltFase(l)+')').join('; ')):"não"}`,
   `Áreas protegidas/territórios sobrepostos: ${[...r.uc,...r.ti,...r.qu,...r.as].map(x=>x.name+" ("+Math.round(x.pct)+"%)").join("; ")||"nenhum"}`,
   ...(r.series?[`Vegetação nativa: ${Math.round(r.series.byYear[0].g.nat)}% em ${r.series.years[0]} e ${Math.round(r.series.byYear[r.series.byYear.length-1].g.nat)}% em ${r.series.years[r.series.years.length-1]}`]:[])];}
 function blobToDataURL(b){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(b);});}
