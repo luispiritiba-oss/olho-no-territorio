@@ -1,0 +1,96 @@
+name: Atualizar bases e alertas dos territórios
+
+# Todo dia 1º do mês, às 06h17 de Brasília (09h17 UTC).
+# De setembro a dezembro também verifica se o MapBiomas publicou um ano/coleção nova (atualização anual).
+# Também pode ser rodado à mão: aba "Actions" > "Atualizar bases e alertas dos territórios" > "Run workflow".
+on:
+  schedule:
+    - cron: "17 9 1 * *"
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "mensal, anual ou tudo"
+        required: false
+        default: "mensal"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar numpy
+        run: pip install numpy
+
+      - name: Escolher o que atualizar
+        id: modo
+        run: |
+          MODO="${{ github.event.inputs.modo }}"
+          if [ -z "$MODO" ]; then
+            MES=$(TZ=America/Sao_Paulo date +%-m)
+            if [ "$MES" -ge 9 ]; then MODO=tudo; else MODO=mensal; fi
+          fi
+          echo "modo=$MODO" >> "$GITHUB_OUTPUT"
+
+      - name: Baixar as bases (ANM, SICAR, INEMA, EPE, MapBiomas)
+        id: bases
+        run: python scripts/atualizar.py "${{ steps.modo.outputs.modo }}"
+
+      - name: Comparar com o marco zero e gerar alertas
+        id: monitor
+        run: python scripts/monitor.py
+
+      - name: Gravar no repositório
+        run: |
+          git config user.name "olho-no-territorio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add d/
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualização automática das bases e alertas ($(TZ=America/Sao_Paulo date +%d/%m/%Y))"
+            git push
+          fi
+
+      - name: Avisar a equipe (issue no GitHub)
+        if: steps.monitor.outputs.alertas != '0' || steps.bases.outputs.falhas != '0' || steps.bases.outputs.avisos != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY' > corpo.md
+          import json
+          a = json.load(open("d/monitor/alertas.json", encoding="utf-8"))
+          f = json.load(open("d/fontes.json", encoding="utf-8"))
+          ex = (f.get("execucoes") or [{}])[0]
+          d = a.get("atualizadoEm")
+          novos = [x for x in a.get("alertas", []) if x["data"] == d]
+          print(f"Atualização de {d}. Página: https://luispiritiba-oss.github.io/olho-no-territorio/monitor.html\n")
+          if novos:
+              print(f"## {len(novos)} alerta(s) novo(s) ({sum(1 for x in novos if x['grave'])} graves)\n")
+              for x in sorted(novos, key=lambda x: (not x["grave"], -x["nivel"]))[:80]:
+                  print(f"- {'**GRAVE** ' if x['grave'] else ''}{x['nome']} — {x['tipo']}: {x['texto']}")
+              if len(novos) > 80:
+                  print(f"- … e mais {len(novos) - 80} (veja a página)")
+          if ex.get("falhas"):
+              print("\n## Fontes que não responderam (os dados delas continuam da data anterior)\n")
+              for x in ex["falhas"]:
+                  print(f"- {x}")
+          if ex.get("avisos"):
+              print("\n## Avisos\n")
+              for x in ex["avisos"]:
+                  print(f"- {x}")
+          PY
+          gh issue create --title "Olho no Território: alertas e atualização de $(TZ=America/Sao_Paulo date +%m/%Y)" --body-file corpo.md

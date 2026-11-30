@@ -101,6 +101,7 @@ section.blk h3{font-family:var(--f-display);font-weight:800;font-size:19px;margi
 .bar .fill{height:100%;border-radius:6px}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:13px}
 .empty{color:var(--mute);font-size:15px;margin:0}
+.datainfo{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#eef3ec;color:#3d4a42;font-size:12.5px;line-height:1.4}
 .src{font-size:13px;color:var(--mute)}
 .src li{margin-bottom:4px}
 details summary{cursor:pointer;font-weight:700}
@@ -370,7 +371,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <p class="hintsmall">Baixe o mapa da Bahia inteira, a série histórica do MapBiomas e os mapas de queimadas e desmatamento com Wi-Fi antes de ir a campo. Depois as consultas funcionam sem sinal, e os registros ficam guardados até a internet voltar.</p>
     <div class="row"><button type="button" class="btn" id="offbtn">Baixar mapa da Bahia</button></div>
     <p class="msg" id="offmsg" role="status"></p>
-    <p class="hintsmall"><a href="instalar.html">Página de instalação</a> · envie esse link para outras pessoas instalarem o aplicativo.</p>
+    <p class="hintsmall"><a href="instalar.html">Página de instalação</a> · envie esse link para outras pessoas instalarem o aplicativo. · <a href="monitor.html">Territórios em alerta</a> (marco zero e mudanças de cada mês).</p>
     <details><summary>Configuração do envio (para a equipe)</summary><div class="tform" id="cfg" style="margin-top:10px"></div></details>
   </div>
   <footer class="note" id="foot"></footer>
@@ -379,8 +380,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="config.js?v=192"></script>
-<script src="app.js?v=192"></script>
+<script src="config.js?v=194"></script>
+<script src="app.js?v=194"></script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
 let deferredInstall=null;const ib=document.getElementById("install");

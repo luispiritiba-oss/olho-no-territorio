@@ -82,6 +82,7 @@ let overviewImg=null;
 
 /* ---------- loading ---------- */
 async function loadBase(){
+  await loadFontes();
   const r = await fetch(DATA_URL+"base.json"); if(!r.ok) throw new Error("base "+r.status);
   B = await r.json();
   LEG = B.leg; LEGMAP = new Map(LEG.map((l,i)=>[parseInt(l[1],16),i]));
@@ -556,7 +557,8 @@ function render(a){
   const out=$("out"), d=a.when.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
   let h=`<div class="rep"><div class="head"><h2>Resultado da consulta</h2>
     <div class="mono">${a.y.toFixed(5)}, ${a.x.toFixed(5)}</div>
-    <div style="color:var(--mute);font-size:14px">${a.mun?"Município de "+esc(a.mun)+" (BA)":"Município não identificado"} · raio de ${a.R} km · ${d}</div></div>
+    <div style="color:var(--mute);font-size:14px">${a.mun?"Município de "+esc(a.mun)+" (BA)":"Município não identificado"} · raio de ${a.R} km · ${d}</div>
+    <p class="datainfo">${esc(dataLinha())}</p></div>
     <div id="pctalert">${pctAlertHTML(a)}</div>
     <div class="chips">${summary(a).map(s=>`<div class="chip ${s.k}"><b>${s.b}</b><span>${s.t}</span></div>`).join("")}</div>`;
   a.idx=threatIndex({mode:"pt",a});h+=idxHTML(a.idx,"idxpt");
@@ -593,7 +595,7 @@ function render(a){
   else h+=`<p class="empty">Sem dados do MapBiomas para este local.</p>`;
   h+=`</section>`;
   h+=`<section class="blk"><div class="row"><button type="button" class="btn primary" id="pdf">Gerar relatório em PDF</button><button type="button" class="btn" id="reg2">Registrar observação aqui</button></div><p class="msg" id="pdfmsg" role="status"></p></section>`;
-  h+=`<section class="blk"><details><summary>Fontes e datas dos dados</summary><ul class="src">${SOURCES.map(s=>`<li>${s}</li>`).join("")}</ul></details></section></div>`;
+  h+=`<section class="blk"><details><summary>Fontes e datas dos dados</summary><ul class="src">${[...fontesLista().map(t=>`<li><strong>${esc(t.split(": ")[0])}</strong>: ${esc(t.split(": ").slice(1).join(": "))}</li>`),...SRC().map(s=>`<li>${s}</li>`)].join("")}</ul></details></section></div>`;
   out.innerHTML=h;styleBlocks(out);
   var ptCtx=()=>({modo:"ponto",lat:+a.y.toFixed(6),lon:+a.x.toFixed(6),raioKm:a.R,municipio:a.mun||""});wireIdx("idxpt",a.idx,ptCtx,()=>reIdx());
   out.__a=a;var reIdx=()=>{const el=$("idxpt");if(!el||out.__a!==a)return;const op=el.querySelector("details.cal")&&el.querySelector("details.cal").open;a.idx=threatIndex({mode:"pt",a});el.outerHTML=idxHTML(a.idx,"idxpt");styleBlocks(out);wireIdx("idxpt",a.idx,ptCtx,()=>reIdx());};
@@ -622,16 +624,39 @@ function carSection(a){const C=a.car;let h=`<section class="blk"><h3>CAR / CEFIR
   if(C.big.length>5)h+=`<p class="empty">E mais ${C.big.length-5} grandes imóveis no raio.</p>`;
   h+=`<p class="plain">O CAR é autodeclarado: quem cadastra desenha o limite do imóvel, e a maioria dos cadastros aguarda análise do INEMA. Imóvel individual dentro de território coletivo pode ser lote de morador ou indicar conflito. Converse com a comunidade antes de concluir.</p></section>`;
   return h;}
-const SOURCES=[
-  "Mineração: ANM, SIGMINE (processos minerários ativos na Bahia), consultado em 23/10/2026.",
-  "Unidades de conservação, terras indígenas, territórios quilombolas, assentamentos, sítios arqueológicos e limites: camadas de referência do SIGMINE (ANM), com origem em CNUC/MMA, FUNAI, INCRA, IPHAN e IBGE. Consultado em 23/10/2026.",
-  "Energia: EPE (Webmap EPE: parques eólicos, usinas solares, linhas e subestações existentes e planejadas; projetos não operacionais 2025) e cadastro ANEEL/SIGA.",
-  "Uso e cobertura da terra: MapBiomas Coleção 11 (mapas anuais de 1985 a 2025, resolução original de 30 m), lidos da Plataforma MapBiomas em 23/10/2026. A série histórica usa uma grade de cerca de 550 m e o mapa de 2025 uma grade de cerca de 220 m.",
+const SOURCES_T=[
+  "Mineração: ANM, SIGMINE (processos minerários ativos na Bahia), consultado em {mineracao}.",
+  "Unidades de conservação, terras indígenas, territórios quilombolas, assentamentos, sítios arqueológicos e limites: camadas de referência do SIGMINE (ANM), com origem em CNUC/MMA, FUNAI, INCRA, IPHAN e IBGE. Consultado em {areasProtegidas}.",
+  "Energia: EPE (Webmap EPE: parques eólicos, usinas solares, linhas e subestações existentes e planejadas; projetos não operacionais 2025) e cadastro ANEEL/SIGA, lidos em {energia}.",
+  "Uso e cobertura da terra: MapBiomas Coleção 11 (mapas anuais de 1985 a 2025, resolução original de 30 m), lidos da Plataforma MapBiomas em {usoDaTerra}. A série histórica usa uma grade de cerca de 550 m e o mapa de 2025 uma grade de cerca de 220 m.",
   "Queimadas: MapBiomas Fogo Coleção 5 (área queimada anual de 1985 a 2025, 30 m, produzida sobre a Coleção 11 de uso e cobertura), lida na hora da Plataforma MapBiomas.",
   "Desmatamento: MapBiomas Coleção 11, módulo Perda de Vegetação Nativa (supressão anual de vegetação primária e secundária de 1987 a 2025, 30 m), lido na hora da Plataforma MapBiomas.",
-  "Nomes, segmentos (Fundo e Fecho de Pasto, quilombolas e outros) e número de famílias dos CEFIR coletivos: INEMA, GeoBahia (camada PCT – Territórios do CEFIR), lida em 13/11/2026.",
-  "CAR/CEFIR: SICAR (Serviço Florestal Brasileiro), camada pública da Bahia, que recebe os cadastros do CEFIR/INEMA, incluindo os coletivos de povos e comunidades tradicionais. A lista completa do raio é consultada no SICAR no momento da consulta; sem internet, o aplicativo usa a cópia de 23/10/2026 dos coletivos e grandes imóveis (mais de 15 módulos fiscais)."
+  "Nomes, segmentos (Fundo e Fecho de Pasto, quilombolas e outros) e número de famílias dos CEFIR coletivos: INEMA, GeoBahia (camada PCT – Territórios do CEFIR), lida em {cefir}.",
+  "CAR/CEFIR: SICAR (Serviço Florestal Brasileiro), camada pública da Bahia, que recebe os cadastros do CEFIR/INEMA, incluindo os coletivos de povos e comunidades tradicionais. A lista completa do raio é consultada no SICAR no momento da consulta; sem internet, o aplicativo usa a cópia de {cefir} dos coletivos e grandes imóveis (mais de 15 módulos fiscais)."
 ];
+/* datas de cada base: d/fontes.json (atualizado todo mês pelo GitHub; o MapBiomas, uma vez por ano) */
+let FONTES=null;
+const FONTES_PADRAO={mineracao:"2026-10-23",cefir:"2026-11-13",energia:"2026-10-23",areasProtegidas:"2026-10-23",usoDaTerra:"2026-10-23",fogo:"2026-11-13",desmatamento:"2026-11-13"};
+const dBRf=iso=>{if(!iso)return "data não informada";const [y,m,d]=String(iso).slice(0,10).split("-");return `${d}/${m}/${y}`;};
+const fData=k=>dBRf(FONTES&&FONTES.bases&&FONTES.bases[k]?FONTES.bases[k].dataLeitura:FONTES_PADRAO[k]);
+const SRC=()=>SOURCES_T.map(t=>t.replace(/\{(\w+)\}/g,(m,k)=>fData(k)));
+function mbRef(){const M=(FONTES&&FONTES.mapbiomas)||{colecao:11,ultimoAno:2025};return `MapBiomas Coleção ${M.colecao||11}, dados até ${M.ultimoAno||2025}`;}
+/* uma linha curta para o topo do relatório */
+function dataLinha(){return `Data das informações: mineração ${fData("mineracao")} · CEFIR coletivo ${fData("cefir")} · energia ${fData("energia")} · áreas protegidas ${fData("areasProtegidas")} · ${mbRef()}`;}
+/* uma linha por base, com frequência de atualização e falha, se houver */
+function fontesLista(){const B=(FONTES&&FONTES.bases)||{};const nm={mineracao:"Mineração (ANM)",cefir:"CEFIR coletivo (SICAR e INEMA)",energia:"Energia (EPE/ANEEL)",areasProtegidas:"Áreas protegidas, TI, quilombos e assentamentos",usoDaTerra:"Uso e cobertura da terra (MapBiomas)",fogo:"Queimadas (MapBiomas Fogo)",desmatamento:"Desmatamento (MapBiomas)"};
+  return Object.keys(nm).map(k=>{const b=B[k]||{};return `${nm[k]}: ${b.referencia?b.referencia+", ":""}lida em ${fData(k)}${b.frequencia?" · atualização "+b.frequencia:""}${b.falhaEm?" · a tentativa de "+dBRf(b.falhaEm)+" falhou; vale a data anterior":""}`;})
+    .concat(FONTES&&FONTES.atualizadoEm?[`Última verificação automática: ${dBRf(FONTES.atualizadoEm)}${FONTES.proximaAtualizacao?" · próxima: "+dBRf(FONTES.proximaAtualizacao):""}`]:[]);}
+async function loadFontes(){
+  try{const r=await fetch(DATA_URL+"fontes.json",{cache:"no-cache"});if(r.ok)FONTES=await r.json();}catch(e){}
+  if(!FONTES)return;
+  /* base nova publicada: apaga a cópia antiga guardada no celular (base.json e quadrículas de mineração) e baixa de novo as que estavam guardadas */
+  let old=null;try{old=localStorage.getItem("ot_dados_versao");}catch(e){}
+  if(old&&old!==FONTES.versao&&window.caches){try{const names=(await caches.keys()).filter(n=>n.startsWith("ot-dados"));
+    for(const n of names){const c=await caches.open(n);const ks=(await c.keys()).filter(q=>/\/d\/(base\.json|t\/)/.test(q.url));await Promise.all(ks.map(q=>c.delete(q)));
+      if(navigator.onLine)await Promise.all(ks.map(q=>c.add(q.url).catch(()=>{})));}}catch(e){}}
+  try{localStorage.setItem("ot_dados_versao",FONTES.versao);}catch(e){}
+}
 $("foot").textContent="Versão de teste em campo. Os dados vêm de bases públicas oficiais e podem estar desatualizados ou incompletos. Estar perto de um processo ou projeto não significa que haverá obra ou mina: cada etapa explica o que já foi autorizado. Nomes de pessoas físicas são ocultados. Os dados pessoais, registros e territórios são enviados para uma pasta restrita da equipe no Google Drive; enquanto não há internet, ficam guardados neste celular. A leitura do relatório em áudio será incluída na fase final.";
 
 /* ---------- PDF ---------- */
@@ -708,7 +733,7 @@ async function makePDF(a){const pm=$("pdfmsg");if(!window.jspdf){pm.textContent=
   const {T,H2,IMG,IMG2,TABLE,FIN,LEGEND}=pdfDoc();const P=v=>(v<1&&v>0?"menos de 1":v.toFixed(0))+"%";
   T("Olho no Território",20,"bold");T("Relatório de consulta por ponto · Bahia",10,"normal",[90,99,93]);
   T(`Coordenadas: ${a.y.toFixed(5)}, ${a.x.toFixed(5)}`,11,"bold");
-  T(`${a.mun?"Município: "+a.mun+" (BA)":"Município não identificado"}   Raio: ${a.R} km   Data: ${a.when.toLocaleString("pt-BR")}   Origem do ponto: ${sel&&sel.how||""}`,10);
+  T(`${a.mun?"Município: "+a.mun+" (BA)":"Município não identificado"}   Raio: ${a.R} km   Data: ${a.when.toLocaleString("pt-BR")}   Origem do ponto: ${sel&&sel.how||""}`,10);T(dataLinha(),8.5,"normal",[90,99,93]);
   {const pc=pctAt(a);if(pc.length)T(`ATENÇÃO: o ponto está dentro de ${pc.length>1?pc.length+" cadastros coletivos":"cadastro coletivo"} de povo ou comunidade tradicional no CEFIR/CAR (PCT): ${pc.map(c=>(c.nm?c.nm+", "+segCurto(c.seg)+(c.fam?", "+c.fam+" famílias":"")+" – ":"")+c.cod+" ("+c.mun+", "+fmtN(c.area,1)+" ha"+(c.liga?"; "+c.liga:"")+")").join("; ")}. Obras e empreendimentos aqui devem passar por consulta livre, prévia e informada (Convenção 169 da OIT).`,10.5,"bold",[0,105,92]);}
   const span=Math.max(a.R*3.2,6)/111;{pm.textContent="Montando o mapa do relatório…";const sn=await snapshotA({w:a.x-span/2,e:a.x+span/2,s:a.y-span/2,n:a.y+span/2},true);IMG(sn.img,"Mapa: o ponto consultado está no centro; o círculo tracejado mostra o raio de busca.");LEGEND(sn.leg,BASES[BASE].attr?"Fundo do mapa: "+BASES[BASE].attr+".":"");}
   H2("Conflito e ameaça territorial");a.idx=threatIndex({mode:"pt",a});idxPDF(T,a.idx);H2("Resumo");summary(a).forEach(s=>T(`• ${s.b} ${s.t}`,10.5));
@@ -735,7 +760,7 @@ async function makePDF(a){const pm=$("pdfmsg");if(!window.jspdf){pm.textContent=
   await Promise.race([a.lu30P||Promise.resolve(),new Promise(z=>setTimeout(z,15000))]);
   if(a.lu30at)T(`No ponto: ${mbN(a.lu30at)} (pixel de 30 m, 2025).`,10,"bold");else if(a.lu.tot&&a.luAt!=null&&a.luAt<250)T(`No ponto: ${luName(LEG[a.luAt][0])} (célula de cerca de 220 m, 2025).`,10,"bold");
   if(a.lu30){T(`Composição do raio em ${a.lu30.year} (pixels de cerca de ${a.lu30.pxm} m): `+a.lu30.cls.filter(c=>c.pct>=0.5).slice(0,10).map(c=>`${mbN(c.v)} ${c.pct<1?"<1":Math.round(c.pct)}%`).join("; ")+".",9.5);}
-  H2("Fontes");SOURCES.forEach(s=>T("• "+s,8.5));
+  H2("Data das informações");fontesLista().forEach(s=>T("• "+s,8.5));H2("Fontes");SRC().forEach(s=>T("• "+s,8.5));
   H2("Como ler este relatório");T("Este relatório cruza o ponto escolhido com bases públicas oficiais. Estar perto de um processo ou projeto não significa que haverá obra ou mina; a etapa de cada processo indica o que já foi autorizado. As bases podem estar desatualizadas. Para confirmar, procure a ANM, a EPE/ANEEL, o INEMA, a Defensoria ou o Ministério Público. Nomes de pessoas físicas foram ocultados.",9);
   const blob=FIN(),fname=`relatorio-ponto_${a.y.toFixed(4)}_${a.x.toFixed(4)}.pdf`;pm.textContent="Preparando o arquivo…";
   const sent=sendReport(blob,fname,consultaData(a,CL));savePDF(blob,fname).then(async r=>{pm.textContent=r+" "+(await sent);}).catch(async()=>pm.textContent="Não foi possível baixar o PDF. "+(await sent));}
@@ -851,7 +876,8 @@ function renderTerritory(r){const t=r.t,out=$("out"),d=r.when.toLocaleDateString
     {k:(r.eolIn.length+r.enNear.length)?"in":"none",b:r.eolIn.length+r.enNear.length,t:(r.eolIn.length+r.enNear.length)?"projeto eólico ou solar dentro do território":"sem projeto eólico ou solar dentro do território"},
     {k:ltIn.length?"in":"none",b:ltIn.length||"Não",t:ltIn.length?(ltIn.length>1?"linhas de transmissão cruzam o território":"linha de transmissão cruza o território"):"nenhuma linha de transmissão cruza o território"}];
   let h=`<div class="rep"><div class="head"><h2>${esc(t.name)}</h2><div style="color:var(--mute);font-size:14px">${esc(t.tipo||"")} · ${fmtN(r.area,1)} ha · ${r.mun.length?esc(r.mun.join(", "))+" (BA)":"município não identificado"}${t.cod?" · "+esc(t.cod):""} · ${d}</div>
-    <div style="color:var(--mute);font-size:13px">Origem do limite: ${t.origem==="SICAR"?"cadastro coletivo no SICAR/CEFIR":t.origem==="desenho"?"desenhado no mapa":t.origem==="base"?"base oficial guardada no app ("+esc(t.fonte||"FUNAI/INCRA/ICMBio")+")":"arquivo enviado"}${t.saved?" · salvo no projeto":""}</div></div>
+    <div style="color:var(--mute);font-size:13px">Origem do limite: ${t.origem==="SICAR"?"cadastro coletivo no SICAR/CEFIR":t.origem==="desenho"?"desenhado no mapa":t.origem==="base"?"base oficial guardada no app ("+esc(t.fonte||"FUNAI/INCRA/ICMBio")+")":"arquivo enviado"}${t.saved?" · salvo no projeto":""}</div>
+    <p class="datainfo">${esc(dataLinha())}</p></div>
     ${r.inBA?"":`<p class="warnbox">Parte do território pode estar fora da Bahia. Os resultados valem só para a parte coberta pelos dados.</p>`}
     <div class="chips">${chips.map(s=>`<div class="chip ${s.k}"><b>${s.b}</b><span>${s.t}</span></div>`).join("")}</div>`;
   r.idx=threatIndex({mode:"terr",r});h+=idxHTML(r.idx,"idxt");
@@ -896,7 +922,7 @@ async function makeTerrPDF(r){const pm=$("tpdfmsg");if(!window.jspdf){pm.textCon
   const t=r.t,{T,H2,IMG,IMG2,TABLE,FIN,LEGEND}=pdfDoc(),P=v=>(v<1&&v>0?"menos de 1":v.toFixed(0))+"%";
   T("Olho no Território",20,"bold");T("Relatório de sobreposições no território da comunidade · Bahia",10,"normal",[90,99,93]);
   T(t.name,14,"bold");r.idx=threatIndex({mode:"terr",r});T(`${t.tipo||""} · ${fmtN(r.area,1)} ha · ${r.mun.join(", ")||"município não identificado"} (BA)${t.cod?" · "+t.cod:""}`,10);
-  T(`Origem do limite: ${t.origem==="SICAR"?"cadastro coletivo no SICAR/CEFIR":t.origem==="desenho"?"desenhado no mapa":t.origem==="base"?"base oficial ("+(t.fonte||"FUNAI/INCRA/ICMBio")+")":"arquivo enviado pela comunidade"} · Data: ${r.when.toLocaleString("pt-BR")}`,9,"normal",[90,99,93]);
+  T(`Origem do limite: ${t.origem==="SICAR"?"cadastro coletivo no SICAR/CEFIR":t.origem==="desenho"?"desenhado no mapa":t.origem==="base"?"base oficial ("+(t.fonte||"FUNAI/INCRA/ICMBio")+")":"arquivo enviado pela comunidade"} · Data: ${r.when.toLocaleString("pt-BR")}`,9,"normal",[90,99,93]);T(dataLinha(),8.5,"normal",[90,99,93]);
   const bb=bboxR(t.rings),m=Math.max(bb.e-bb.w,bb.n-bb.s)*0.25+0.01;{pm.textContent="Montando o mapa do relatório…";const sn=await snapshotA({w:bb.w-m,e:bb.e+m,s:bb.s-m,n:bb.n+m},false);IMG(sn.img,"Mapa do território e das sobreposições.");LEGEND(sn.leg,BASES[BASE].attr?"Fundo do mapa: "+BASES[BASE].attr+".":"");}
   H2("Conflito e ameaça territorial");idxPDF(T,r.idx);
   H2("CAR / CEFIR");if(t.cod)T(`CAR/CEFIR do território: ${t.cod}${t.dono?" · titular ou responsável informado: "+t.dono:""}`,10,"bold");else if(t.dono)T(`Titular ou responsável informado: ${t.dono}`,10,"bold");if(r.carL&&r.carL.cov)carResumoPDF(T,r.carL,true,t.cod||"");else T(`Pela cópia guardada no app (células de 220 m), ${P(r.car.pct)} do território (cerca de ${fmtN(r.car.ha)} ha) tem imóvel do CAR declarado. Não foi possível confirmar no SICAR.`,10);
@@ -919,12 +945,12 @@ async function makeTerrPDF(r){const pm=$("tpdfmsg");if(!window.jspdf){pm.textCon
   if(r.mbxP){pm.textContent="Juntando os mapas de queimada e desmatamento…";await Promise.race([r.mbxP,new Promise(z=>setTimeout(z,60000))]);}
   H2("Queimadas e desmatamento (MapBiomas)");mbxPDF(T,IMG2,TABLE,r,"área do território");
   H2("Uso e cobertura da terra (MapBiomas)");if(r.lu30P)await Promise.race([r.lu30P,new Promise(z=>setTimeout(z,15000))]);if(r.lu30)T(`Composição do território em ${r.lu30.year} (pixels de cerca de ${r.lu30.pxm} m): `+r.lu30.cls.filter(c=>c.pct>=0.5).slice(0,10).map(c=>`${mbN(c.v)} ${c.pct<1?"<1":Math.round(c.pct)}%`).join("; ")+".",9.5);T("Série histórica 1985–2025:",10,"bold");seriesPDF(T,IMG2,TABLE,r.series,"área do território");
-  H2("Fontes");SOURCES.forEach(s=>T("• "+s,8.5));T(`Cálculo por amostragem com ${fmtN(r.samples)} pontos dentro do território. Valores aproximados.`,8.5,"italic",[70,78,72]);
+  H2("Data das informações");fontesLista().forEach(s=>T("• "+s,8.5));H2("Fontes");SRC().forEach(s=>T("• "+s,8.5));T(`Cálculo por amostragem com ${fmtN(r.samples)} pontos dentro do território. Valores aproximados.`,8.5,"italic",[70,78,72]);
   const blob=FIN(),fname=`territorio_${t.name.normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase()||"comunidade"}.pdf`;pm.textContent="Preparando o arquivo…";
   if(!t.saved)await saveTerritory(t,r);const sent=sendReport(blob,fname,{tipoRelatorio:"territorio",territorioId:t.id||"",nome:t.name,tipo:t.tipo||"",cod:t.cod||"",titularInformado:t.dono||"",areaHa:+r.area.toFixed(1),municipios:r.mun,resumo:terrSummary(r),indice:idxData(r.idx),...mbxData(r),conflitoRelatado:!!t.conflito,carSobrepostos:r.carL?r.carL.list.filter(c=>c.cod!==t.cod).map(c=>c.cod+" ("+(c.pct<1?"<1":Math.round(c.pct))+"%)"):[]});
   savePDF(blob,fname).then(async m=>{pm.textContent=m+" "+(await sent);}).catch(async()=>pm.textContent="Não foi possível baixar o PDF. "+(await sent));}
 /* ---------- cadastro da pessoa, banco local e envio para o Google Drive ---------- */
-const VER="1.9.3";
+const VER="1.10.0";
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
@@ -1533,6 +1559,7 @@ const SAMPLES=[["Fundo de pasto, Pilão Arcado", -43.1144, -10.1696], ["Eólicas
 function bootSamples(){const smp=$("samples");if(!smp)return;SAMPLES.forEach(([n,x,y])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{coord.value=y.toFixed(4)+", "+x.toFixed(4);goLoc(coord.value,"exemplo");};smp.appendChild(b);});}
 window.addEventListener("resize",()=>resize());
 resize();bootSamples();initBases();initMbYear();initSearch();
+try{const hb=new URLSearchParams(location.hash.slice(1)).get("busca");if(hb&&$("tbusca")){$("tbusca").value=hb;setTimeout(()=>{const el=$("tbusca");if(el)el.scrollIntoView({block:"center"});},400);}}catch(e){}
 loadBase().then(()=>{$("hint").textContent="Toque no mapa ou use sua localização";draw();buildSearch();if($("tbusca")&&$("tbusca").value)$("tbusca").dispatchEvent(new Event("input"));initDB();window.__ready=true;}).catch(e=>{$("hint").textContent="Não foi possível carregar os dados. Verifique a internet e recarregue a página.";console.error(e);});
 window.__t={pdfDoc,mbxPDF,mbxData,pctAt,searchTerr,get lastMbx(){return $("out").__mbx;},analyze,analyzeTerritory,parseLoc,exifGPS,readFiles,ensure,rasterAt,summary,render,renderTerritory,carSection,get B(){return B},get CARC(){return CARC},get MUN(){return MUN},inPoly,utmToLL};
 })();

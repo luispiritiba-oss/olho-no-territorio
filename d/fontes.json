@@ -1,0 +1,66 @@
+{
+ "versao": "2026-11-30",
+ "atualizadoEm": "2026-11-30",
+ "proximaAtualizacao": "2027-01-01",
+ "bases": {
+  "mineracao": {
+   "nome": "Processos minerários",
+   "fonte": "ANM – SIGMINE",
+   "dataLeitura": "2026-10-23",
+   "frequencia": "mensal",
+   "auto": true
+  },
+  "cefir": {
+   "nome": "CEFIR coletivos (PCT e assentamentos no CAR)",
+   "fonte": "SICAR (limites) e INEMA/GeoBahia (nomes, segmento e famílias)",
+   "dataLeitura": "2026-11-13",
+   "frequencia": "mensal",
+   "auto": true
+  },
+  "energia": {
+   "nome": "Parques eólicos, usinas solares, linhas de transmissão e subestações",
+   "fonte": "EPE (WebMap do sistema elétrico existente e planejado) e ANEEL/SIGA",
+   "dataLeitura": "2026-10-23",
+   "frequencia": "mensal (verifica mudanças; a recarga é manual)",
+   "auto": false
+  },
+  "areasProtegidas": {
+   "nome": "Unidades de conservação, terras indígenas, territórios quilombolas, assentamentos e sítios arqueológicos",
+   "fonte": "ANM – SIGMINE (camadas de ICMBio/MMA, FUNAI, INCRA e IPHAN)",
+   "dataLeitura": "2026-10-23",
+   "frequencia": "quando a fonte muda (recarga manual)",
+   "auto": false
+  },
+  "usoDaTerra": {
+   "nome": "Uso e cobertura da terra",
+   "fonte": "MapBiomas Coleção 11",
+   "referencia": "1985–2025 (mapa de 2025)",
+   "dataLeitura": "2026-10-23",
+   "frequencia": "anual",
+   "auto": false
+  },
+  "fogo": {
+   "nome": "Queimadas",
+   "fonte": "MapBiomas Fogo Coleção 5",
+   "referencia": "1985–2025",
+   "dataLeitura": "2026-11-13",
+   "frequencia": "anual",
+   "auto": false
+  },
+  "desmatamento": {
+   "nome": "Desmatamento (perda de vegetação nativa)",
+   "fonte": "MapBiomas Coleção 11",
+   "referencia": "1987–2025",
+   "dataLeitura": "2026-11-13",
+   "frequencia": "anual",
+   "auto": false
+  }
+ },
+ "mapbiomas": {
+  "colecao": 11,
+  "ultimoAno": 2025,
+  "fogoColecao": 5,
+  "verificadoEm": "2026-11-30"
+ },
+ "execucoes": []
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Territórios em alerta · Olho no Território</title>
+<meta name="description" content="Marco zero e acompanhamento mensal dos territórios tradicionais da Bahia: quantos estão em conflito ou sob ameaça e o que mudou.">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{--paper:#f4f8f6;--card:#fff;--ink:#1d2622;--mute:#56625c;--line:#dde6e1;--accent:#16805f;--accent-soft:#e3f3ec;
+  --c2:#b3261e;--c2s:#fbe9e7;--c1:#a86a00;--c1f:#e0a23a;--c1s:#fdf1dc;--c0:#2e6a39;--c0f:#5aa469;--c0s:#e6f4e6;
+  --f-d:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;--f-b:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e6f5ee 0,var(--paper) 300px) no-repeat,var(--paper);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 48px}
+a{color:var(--accent)}
+h1{font-family:var(--f-d);font-weight:800;font-size:clamp(26px,4.6vw,38px);margin:0;line-height:1.05;letter-spacing:-.01em}
+h2{font-family:var(--f-d);font-weight:800;font-size:21px;margin:0 0 10px}
+.sub{margin:6px 0 0;color:var(--mute);max-width:72ch}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--f-b);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.datas{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:14px}
+.datas b{color:var(--ink)}
+.datas details{flex-basis:100%}
+.datas summary{cursor:pointer;color:var(--accent);font-weight:700}
+.datas ul{margin:8px 0 0;padding-left:18px}
+.falha{color:var(--c2);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-top:5px solid var(--line)}
+.kpi.k2{border-top-color:var(--c2)}.kpi.k1{border-top-color:var(--c1f)}.kpi.k0{border-top-color:var(--c0f)}.kpi.ka{border-top-color:var(--accent)}
+.kpi .l{font-size:13px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--mute)}
+.kpi .v{font-family:var(--f-d);font-weight:800;font-size:40px;line-height:1.05}
+.kpi .d{font-size:14px;color:var(--mute)}
+.up{color:var(--c2);font-weight:700}.down{color:var(--c0);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.note{font-size:13.5px;color:var(--mute);margin:0 0 10px}
+.mapbox{position:relative;width:100%;aspect-ratio:1/1.08;max-height:620px}
+.mapbox svg{width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.srow{display:grid;grid-template-columns:170px 1fr 48px;gap:10px;align-items:center;font-size:14px}
+@media (max-width:520px){.srow{grid-template-columns:1fr 44px}.srow .bar{grid-column:1/-1;grid-row:2}}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#edf1ee}
+.bar i{display:block;height:100%}
+.bar i+i{border-left:2px solid #fff}
+.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.crit .bar{height:14px}
+.alerts{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
+.al{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfb}
+.al.g{border-color:#efc3be;background:var(--c2s)}
+.chip{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;align-self:start}
+.chip.n2{background:var(--c2);color:#fff}.chip.n1{background:var(--c1s);color:var(--c1);border:1px solid #edd3a6}.chip.n0{background:var(--c0s);color:var(--c0)}
+.al .t{font-weight:700}
+.al .x{grid-column:2;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);font-size:14.5px;border:1px dashed var(--line);border-radius:12px;padding:14px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.filters input,.filters select{min-height:44px;font:15px var(--f-b);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:170px}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:640px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:#f1f5f2;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);z-index:1}
+th button{all:unset;cursor:pointer;font:inherit;color:inherit}
+th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+tr.sel td{background:var(--accent-soft)}
+td .rowbtn{all:unset;cursor:pointer;font-weight:700;color:var(--ink)}
+td .rowbtn:hover,td .rowbtn:focus-visible{text-decoration:underline;color:var(--accent)}
+.det{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;margin-top:14px}
+.det h3{font-family:var(--f-d);font-weight:800;font-size:22px;margin:0}
+.det ul{margin:6px 0 10px;padding-left:20px}
+.det .meta{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.mz{font-size:14px;padding:8px 10px;border-radius:10px;background:#f1f5f2;margin:8px 0}
+.count{font-size:14px;color:var(--mute);margin:6px 0 0}
+footer{margin-top:24px;font-size:13.5px;color:var(--mute)}
+.loading{padding:30px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Territórios em alerta</h1>
+      <p class="sub">Situação dos territórios tradicionais da Bahia (CEFIR coletivos de povos e comunidades tradicionais, terras indígenas e territórios quilombolas) a partir do marco zero, com o que mudou a cada atualização das bases.</p>
+    </div>
+    <nav class="nav" aria-label="Outras páginas">
+      <a class="btn" href="./">Abrir o aplicativo</a>
+      <button type="button" class="btn" id="csv">Baixar planilha (CSV)</button>
+    </nav>
+  </header>
+
+  <section class="datas" id="datas" aria-label="Data das informações"><span>Carregando as datas das bases…</span></section>
+
+  <div id="app"><p class="loading">Carregando a situação dos territórios…</p></div>
+
+  <footer>
+    <p>Critérios iguais aos do índice do aplicativo (v3): <b>conflito provável</b> = mineração com extração autorizada sobre o território; parque eólico, usina solar, linha de transmissão ou subestação (em qualquer fase, inclusive planejada) dentro do território; sobreposição com unidade de conservação de proteção integral; ou desmatamento de mais de 5% do território nos últimos 5 anos. <b>Ameaça</b> = mineração em pesquisa, pedido ou oferta sobre o território; energia a até 5 km; ou desmatamento entre 2% e 5%. O desmatamento usa a cópia do MapBiomas guardada no app (grade de ~1,1 km), por isso é aproximado em territórios pequenos.</p>
+    <p>Estar perto de um processo ou projeto não significa que haverá obra ou mina. A página mostra o que as bases públicas indicam; os registros feitos pelas comunidades ficam no painel da equipe.</p>
+  </footer>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("pt-BR");
+const dBR=iso=>{if(!iso)return "—";const [y,m,d]=String(iso).slice(0,10).split("-");return `${d}/${m}/${y}`;};
+const NIV=[{n:"Sem conflito ou ameaça identificados",s:"Sem sinal",c:"var(--c0f)",k:"n0"},{n:"Ameaça territorial",s:"Ameaça",c:"var(--c1f)",k:"n1"},{n:"Conflito provável",s:"Conflito",c:"var(--c2)",k:"n2"}];
+const NMB={mineracao:"Mineração (ANM)",cefir:"CEFIR coletivo (SICAR e INEMA)",energia:"Energia (EPE/ANEEL)",areasProtegidas:"Áreas protegidas, TI e quilombos",usoDaTerra:"Uso da terra (MapBiomas)",fogo:"Queimadas (MapBiomas Fogo)",desmatamento:"Desmatamento (MapBiomas)"};
+let S=null,AL=null,F=null,ROWS=[],sortK="nivel",sortD=-1,SEL=null;
+
+async function j(u){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(u+" "+r.status);return r.json();}
+
+function datasHTML(){
+  const B=(F&&F.bases)||{};
+  const mb=(F&&F.mapbiomas)||{};
+  const head=`<span><b>Data das informações</b></span>
+   <span>Mineração: <b>${dBR(B.mineracao&&B.mineracao.dataLeitura)}</b></span>
+   <span>CEFIR coletivo: <b>${dBR(B.cefir&&B.cefir.dataLeitura)}</b></span>
+   <span>Energia: <b>${dBR(B.energia&&B.energia.dataLeitura)}</b></span>
+   <span>MapBiomas: <b>Coleção ${mb.colecao||11}, até ${mb.ultimoAno||2025}</b></span>
+   <span>Marco zero: <b>${dBR(S&&S.marcoZero)}</b></span>
+   <span>Situação calculada em: <b>${dBR(S&&S.atualizadoEm)}</b></span>`;
+  const lista=Object.keys(NMB).map(k=>{const b=B[k]||{};return `<li><b>${NMB[k]}</b>: ${esc(b.fonte||"")}${b.referencia?" · "+esc(b.referencia):""} · lida em ${dBR(b.dataLeitura)} · atualização ${esc(b.frequencia||"—")}${b.falhaEm?` · <span class="falha">a tentativa de ${dBR(b.falhaEm)} falhou; vale a data anterior</span>`:""}${b.mudancaDetectada?` · <span class="falha">a fonte mudou em ${dBR(b.mudancaDetectada)}; recarga pendente</span>`:""}</li>`;}).join("");
+  const ex=(F&&F.execucoes||[])[0];
+  return head+`<details><summary>Ver cada base, a frequência e a última verificação</summary><ul>${lista}</ul>
+   <p style="margin:6px 0 0">Última verificação automática: ${dBR(F&&F.atualizadoEm)}${F&&F.proximaAtualizacao?" · próxima: "+dBR(F.proximaAtualizacao):""}${ex&&ex.falhas&&ex.falhas.length?` · <span class="falha">${ex.falhas.length} fonte(s) não responderam</span>`:""}${mb.novoAnoDisponivel?` · <span class="falha">o MapBiomas publicou ${mb.novoAnoDisponivel}: refazer a coleta</span>`:""}</p></details>`;
+}
+
+function delta(now,then){if(then==null)return "";const d=now-then;if(!d)return `<span>igual ao marco zero (${fmt(then)})</span>`;return `<span class="${d>0?"up":"down"}">${d>0?"+":"−"}${fmt(Math.abs(d))}</span> desde o marco zero (${fmt(then)})`;}
+
+function render(){
+  const R=S.resumo,R0=S.resumoMarcoZero||{},M=S.mudancasDesdeMarcoZero||{};
+  const last=(AL.alertas||[]).filter(a=>a.data===AL.atualizadoEm);
+  const pc=n=>R.total?Math.round(n/R.total*100):0;
+  let h=`<section class="kpis" aria-label="Resumo">
+    <div class="kpi ka"><span class="l">Territórios acompanhados</span><span class="v">${fmt(R.total)}</span><span class="d">${Object.entries(R.porTipo).map(([k,v])=>`${fmt(v.total)} ${k.replace(" (PCT)","").replace(" (INCRA)","").toLowerCase()}`).join(" · ")}</span></div>
+    <div class="kpi k2"><span class="l">Em conflito provável</span><span class="v">${fmt(R.conflito)}</span><span class="d">${pc(R.conflito)}% · ${delta(R.conflito,R0.conflito)}</span></div>
+    <div class="kpi k1"><span class="l">Sob ameaça</span><span class="v">${fmt(R.ameaca)}</span><span class="d">${pc(R.ameaca)}% · ${delta(R.ameaca,R0.ameaca)}</span></div>
+    <div class="kpi k0"><span class="l">Sem sinal nas bases</span><span class="v">${fmt(R.sem)}</span><span class="d">${pc(R.sem)}% · ${delta(R.sem,R0.sem)}</span></div>
+    <div class="kpi ka"><span class="l">Alertas na última atualização</span><span class="v">${fmt(last.length)}</span><span class="d">${fmt(last.filter(a=>a.grave).length)} graves · ${fmt(M.territoriosComMudanca||0)} territórios mudaram desde o marco zero (${fmt(M.pioraram||0)} pioraram, ${fmt(M.melhoraram||0)} melhoraram)</span></div>
+  </section>
+  <div class="grid">
+    <section class="card" aria-labelledby="hmap"><h2 id="hmap">Onde estão</h2><p class="note">Cada ponto é um território. Toque num ponto para ver o que pesa sobre ele.</p>
+      <div class="mapbox">${mapSVG()}</div>
+      <div class="legend">${[2,1,0].map(k=>`<span><i class="sw" style="background:${NIV[k].c}"></i>${NIV[k].n} (${fmt([R.sem,R.ameaca,R.conflito][k])})</span>`).join("")}</div>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <section class="card" aria-labelledby="htipo"><h2 id="htipo">Por tipo de território</h2>
+        <div class="stack">${Object.entries(R.porTipo).map(([k,v])=>`<div class="srow"><span>${esc(k)}</span><div class="bar" role="img" aria-label="${esc(k)}: ${v.conflito} em conflito, ${v.ameaca} sob ameaça, ${v.sem} sem sinal">${[["conflito",2],["ameaca",1],["sem",0]].map(([f,n])=>v[f]?`<i style="width:${v[f]/v.total*100}%;background:${NIV[n].c}" title="${NIV[n].s}: ${v[f]}"></i>`:"").join("")}</div><span class="n">${fmt(v.total)}</span></div>`).join("")}</div>
+        <p class="count">Vermelho: conflito · amarelo: ameaça · verde: sem sinal.</p>
+      </section>
+      <section class="card" aria-labelledby="halert"><h2 id="halert">Alertas</h2>${alertsHTML()}</section>
+    </div>
+  </div>
+  <section class="card" aria-labelledby="hcrit" style="margin-bottom:14px"><h2 id="hcrit">O que mais pesa</h2><p class="note">Quantos territórios têm cada sinal (um território pode ter vários).</p>
+    <div class="stack crit">${Object.entries(R.porCriterio).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const max=Math.max(...Object.values(R.porCriterio));const conf=/extração autorizada|dentro do|cruzando|proteção integral/.test(k)||(k==="Desmatamento"&&false);return `<div class="srow"><span>${esc(k)}</span><div class="bar"><i style="width:${v/max*100}%;background:${conf?NIV[2].c:k==="Desmatamento"?"#8a5a2b":NIV[1].c}"></i></div><span class="n">${fmt(v)}</span></div>`;}).join("")}</div>
+  </section>
+  <section class="card" aria-labelledby="hlist"><h2 id="hlist">Todos os territórios</h2>
+    <div class="filters">
+      <label>Buscar<input id="fq" type="search" placeholder="Nome ou município"></label>
+      <label>Situação<select id="fn"><option value="">Todas</option><option value="2">Conflito provável</option><option value="1">Ameaça</option><option value="0">Sem sinal</option><option value="mud">Mudou desde o marco zero</option></select></label>
+      <label>Tipo<select id="ft"><option value="">Todos</option>${Object.keys(R.porTipo).map(k=>`<option>${esc(k)}</option>`).join("")}</select></label>
+      <label>Segmento<select id="fs"><option value="">Todos</option>${[...new Set(ROWS.map(r=>r.seg).filter(Boolean))].sort().map(k=>`<option>${esc(k)}</option>`).join("")}</select></label>
+    </div>
+    <div class="tbl"><table><thead><tr>
+      <th><button type="button" data-k="nome">Território</button></th><th><button type="button" data-k="mun">Município</button></th><th><button type="button" data-k="seg">Segmento</button></th><th><button type="button" data-k="nivel">Situação</button></th><th>Principais sinais</th><th><button type="button" data-k="mud">Desde o marco zero</button></th>
+    </tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="count" id="cnt"></p>
+    <div id="det"></div>
+  </section>`;
+  $("app").innerHTML=h;
+  ["fq","fn","ft","fs"].forEach(id=>$(id).addEventListener("input",table));
+  document.querySelectorAll("th button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;sortD=sortK===k?-sortD:(k==="nivel"||k==="mud"?-1:1);sortK=k;table();});
+  document.querySelectorAll("[data-pt]").forEach(el=>{el.addEventListener("click",()=>pick(el.dataset.pt));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(el.dataset.pt);}});});
+  document.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>pick(b.dataset.al));
+  table();
+}
+
+function alertsHTML(){
+  const A=AL.alertas||[];
+  if(!A.length)return `<div class="empty"><b>Nenhum alerta ainda.</b> O marco zero foi registrado em ${dBR(S.marcoZero)}. A cada atualização mensal das bases, tudo o que mudar num território (novo processo minerário, mudança de fase para lavra, nova linha de transmissão, parque eólico ou usina solar perto ou dentro, novo ano de desmatamento do MapBiomas, mudança de situação) aparece aqui, do mais recente para o mais antigo.</div>`;
+  const by={};A.forEach(a=>(by[a.data]=by[a.data]||[]).push(a));
+  return `<div class="alerts">${Object.keys(by).sort().reverse().map(d=>`<p style="margin:4px 0 0;font-weight:700">${dBR(d)} · ${by[d].length} alerta(s)</p>`+by[d].sort((a,b)=>b.grave-a.grave||b.nivel-a.nivel).map(a=>`<div class="al${a.grave?" g":""}"><span class="chip ${NIV[a.nivel].k}">${NIV[a.nivel].s}</span><div><button type="button" class="btn" data-al="${esc(a.id)}" style="all:unset;cursor:pointer;font-weight:700;text-decoration:underline">${esc(a.nome)}</button> · <span class="t">${esc(a.tipo)}</span></div><span class="x">${esc(a.texto)}</span></div>`).join("")).join("")}</div>`;
+}
+
+function mapSVG(){
+  const C=S.contorno||[];let w=1e9,e=-1e9,s=1e9,n=-1e9;C.flat().forEach(([x,y])=>{w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);n=Math.max(n,y);});
+  if(!C.length){ROWS.forEach(r=>{w=Math.min(w,r.c[0]);e=Math.max(e,r.c[0]);s=Math.min(s,r.c[1]);n=Math.max(n,r.c[1]);});}
+  const k=Math.cos((s+n)/2*Math.PI/180),W=(e-w)*k,H=n-s,P=.2;
+  const X=x=>((x-w)*k+P).toFixed(3),Y=y=>(n-y+P).toFixed(3);
+  const path=C.map(r=>"M"+r.map(([x,y])=>X(x)+","+Y(y)).join("L")+"Z").join("");
+  const pts=[...ROWS].sort((a,b)=>a.nivel-b.nivel).map(r=>`<circle data-pt="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.nome)}: ${NIV[r.nivel].n}" cx="${X(r.c[0])}" cy="${Y(r.c[1])}" r="${r.id===SEL?.17:.11}" style="fill:${NIV[r.nivel].c};stroke:#fff;stroke-width:${r.id===SEL?.06:.03};cursor:pointer"><title>${esc(r.nome)} · ${NIV[r.nivel].s}</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${(W+2*P).toFixed(2)} ${(H+2*P).toFixed(2)}" role="group" aria-label="Mapa da Bahia com os territórios"><path d="${path}" style="fill:#eef3ef;stroke:#97a39b;stroke-width:.04"></path>${pts}</svg>`;
+}
+
+function sinais(r){return [...r.conflito,...r.ameaca].slice(0,3).join("; ")+(r.conflito.length+r.ameaca.length>3?"…":"");}
+function filtered(){
+  const q=($("fq").value||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),fn=$("fn").value,ft=$("ft").value,fs=$("fs").value;
+  return ROWS.filter(r=>(!q||r.busca.includes(q))&&(!fn||(fn==="mud"?r.mud>0:String(r.nivel)===fn))&&(!ft||r.tipo===ft)&&(!fs||r.seg===fs));
+}
+function table(){
+  const L=filtered().sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==="number"?A-B:String(A).localeCompare(String(B),"pt"))*sortD||a.nome.localeCompare(b.nome,"pt");});
+  $("tb").innerHTML=L.slice(0,400).map(r=>`<tr class="${r.id===SEL?"sel":""}"><td><button type="button" class="rowbtn" data-row="${esc(r.id)}">${esc(r.nome)}</button>${r.fam?`<div style="font-size:13px;color:var(--mute)">${r.fam} famílias</div>`:""}</td><td>${esc(r.mun)}</td><td>${esc(r.seg)}</td><td><span class="chip ${NIV[r.nivel].k}">${NIV[r.nivel].s}</span></td><td style="font-size:13.5px">${esc(sinais(r))||"—"}</td><td style="font-size:13.5px">${r.nivel0==null?"novo":r.nivel!==r.nivel0?`<span class="${r.nivel>r.nivel0?"up":"down"}">${NIV[r.nivel0].s} → ${NIV[r.nivel].s}</span>`:r.mud?r.mud+" mudança(s)":"sem mudança"}</td></tr>`).join("")||`<tr><td colspan="6">Nenhum território com esses filtros.</td></tr>`;
+  $("cnt").textContent=`${fmt(L.length)} território(s)${L.length>400?" · mostrando os 400 primeiros; use a busca ou os filtros":""}.`;
+  document.querySelectorAll("[data-row]").forEach(b=>b.onclick=()=>pick(b.dataset.row));
+}
+function pick(id){
+  SEL=id;const r=ROWS.find(x=>x.id===id);if(!r)return;
+  const box=document.querySelector(".mapbox");if(box)box.innerHTML=mapSVG();
+  document.querySelectorAll("[data-pt]").forEach(el=>{el.addEventListener("click",()=>pick(el.dataset.pt));});
+  const it=r.itens||{};const fase=x=>String(x||"").toLowerCase();
+  const lst=(t,a)=>a.length?`<p style="margin:10px 0 0;font-weight:700">${t}</p><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  const al=(AL.alertas||[]).filter(a=>a.id===id);
+  $("det").innerHTML=`<div class="det" tabindex="-1" id="detbox"><span class="chip ${NIV[r.nivel].k}">${NIV[r.nivel].n}</span>
+    <h3 style="margin-top:8px">${esc(r.nome)}</h3><p class="meta">${esc(r.tipo)} · ${esc(r.seg)}${r.mun?" · "+esc(r.mun):""}${r.fam?" · "+r.fam+" famílias":""} · ${fmt(Math.round(r.areaHa))} ha${r.id.startsWith("BA-")?" · CAR "+esc(r.id):""}</p>
+    <div class="mz">Marco zero (${dBR(S.marcoZero)}): <b>${r.nivel0==null?"território ainda não estava na base":NIV[r.nivel0].n}</b>${r.desdeMZ&&r.desdeMZ.length?` · ${r.desdeMZ.length} mudança(s) desde então`:" · sem mudanças desde então"}</div>
+    ${lst("Conflito",r.conflito)}${lst("Ameaça",r.ameaca)}
+    ${it.min&&it.min.length?lst(`Processos minerários sobre o território (${it.min.length})`,it.min.slice(0,15).map(m=>`${m.k}: ${fase(m.fase)}${m.subs?" ("+fase(m.subs)+")":""}`).concat(it.min.length>15?[`e mais ${it.min.length-15}`]:[])):""}
+    ${[...(it.en||[]),...(it.lt||[]),...(it.se||[])].length?lst("Energia dentro ou a até 5 km",[...(it.en||[]),...(it.lt||[]),...(it.se||[])].sort((a,b)=>a.d-b.d).slice(0,15).map(e=>`${e.tipo} ${e.nome} (${fase(e.fase)}) · ${e.d===0?"dentro do território":String(e.d).replace(".",",")+" km"}`)):""}
+    ${r.desm?`<p style="margin:10px 0 0">Desmatamento (MapBiomas, ${r.desm.de}–${r.desm.ate}): <b>${String(r.desm.ha).replace(".",",")} ha</b>, ${String(r.desm.pct).replace(".",",")}% do território.</p>`:""}
+    ${lst("Mudanças desde o marco zero",r.desdeMZ||[])}${al.length?lst("Alertas deste território",al.map(a=>`${dBR(a.data)} · ${a.tipo}: ${a.texto}`)):""}
+    <p style="margin:12px 0 0"><a class="btn primary" href="./#busca=${encodeURIComponent(r.nome.replace(/^TI /,"").startsWith("CEFIR coletivo sem nome")?"fundo de pasto "+r.mun:r.nome.replace(/^TI /,""))}">Abrir no aplicativo</a> <span style="font-size:13.5px;color:var(--mute)">(abre a busca com o nome; toque no resultado para ver o relatório completo)</span></p></div>`;
+  table();const d=$("detbox");if(d){d.scrollIntoView({behavior:"smooth",block:"nearest"});d.focus({preventScroll:true});}
+}
+function csv(){
+  const H=["territorio","tipo","segmento","municipio","familias","area_ha","situacao","situacao_marco_zero","conflito","ameaca","desmatamento_5anos_pct","processos_minerarios","energia_ate_5km","mudancas_desde_marco_zero","codigo"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const L=[H.join(";")].concat(filtered().map(r=>[r.nome,r.tipo,r.seg,r.mun,r.fam||"",Math.round(r.areaHa),NIV[r.nivel].n,r.nivel0==null?"":NIV[r.nivel0].n,r.conflito.join(" | "),r.ameaca.join(" | "),r.desm?String(r.desm.pct).replace(".",","):"",(r.itens.min||[]).length,[...(r.itens.en||[]),...(r.itens.lt||[]),...(r.itens.se||[])].length,(r.desdeMZ||[]).join(" | "),r.id].map(q).join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download=`territorios-em-alerta-${S.atualizadoEm}.csv`;a.click();
+}
+
+(async()=>{
+  try{
+    [F,S,AL]=await Promise.all([j("d/fontes.json").catch(()=>null),j("d/monitor/situacao.json"),j("d/monitor/alertas.json").catch(()=>({alertas:[]}))]);
+    $("datas").innerHTML=datasHTML();
+    ROWS=Object.entries(S.territorios).map(([id,t])=>Object.assign({id,busca:(t.nome+" "+t.mun).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),mud:(t.desdeMZ||[]).length},t));
+    render();$("csv").onclick=csv;
+  }catch(e){$("app").innerHTML=`<p class="empty">Não foi possível carregar a situação dos territórios (${esc(e.message)}). Confira a internet e tente de novo.</p>`;}
+})();
+})();
+</script>
+</body>
+</html>
