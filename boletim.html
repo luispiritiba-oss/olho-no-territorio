@@ -300,6 +300,7 @@ function render(){
       <p><b>Data das informações</b> · mineração (ANM): ${dBR(B.mineracao&&B.mineracao.dataLeitura)} · CEFIR coletivo (SICAR/INEMA): ${dBR(B.cefir&&B.cefir.dataLeitura)} · energia (EPE/ANEEL): ${dBR(B.energia&&B.energia.dataLeitura)} · áreas protegidas, TI e quilombos: ${dBR(B.areasProtegidas&&B.areasProtegidas.dataLeitura)} · MapBiomas Coleção ${mb.colecao||11}, dados até ${mb.ultimoAno||2025} · marco zero: ${dBR(S.marcoZero)}.</p>
       <ul>
         <li>Territórios acompanhados: CEFIR coletivos de povos e comunidades tradicionais (SICAR, com nomes do INEMA/GeoBahia), terras indígenas (FUNAI) e territórios quilombolas (INCRA) na Bahia. Comunidades sem cadastro ainda não aparecem: por isso é importante registrar.</li>
+        <li>Cada território é contado uma vez só, mesmo quando aparece em mais de um cadastro (por exemplo, o mesmo quilombo no CEFIR e no INCRA).</li>
         <li>O desmatamento usa a cópia do MapBiomas guardada no aplicativo (quadradinhos de cerca de 1 km), então é aproximado em territórios pequenos.</li>
         <li>Gerado em ${dBR(new Date().toISOString())} pelo Olho no Território · luispiritiba-oss.github.io/olho-no-territorio</li>
       </ul>

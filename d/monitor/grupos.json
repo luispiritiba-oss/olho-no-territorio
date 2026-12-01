@@ -1,0 +1,1863 @@
+{
+ "regra": "mesmo território quando ao menos 80% de um registro está dentro do outro",
+ "registros": 736,
+ "territorios": 668,
+ "grupos": [
+  {
+   "id": "BA-2921708-7406B637E7244668BFC39482EEF047B8",
+   "nome": "Comunidade Quilombola Boa Vista",
+   "mun": "Morro do Chapéu",
+   "registros": [
+    {
+     "id": "BA-2921708-7406B637E7244668BFC39482EEF047B8",
+     "nome": "Comunidade Quilombola Boa Vista",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Morro do Chapéu",
+     "fam": 25,
+     "areaHa": 393.1
+    },
+    {
+     "id": "BA-2901155-1C462A41E0D84CFD8619D625B68CF471",
+     "nome": "CEFIR coletivo sem nome (América Dourada)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "América Dourada",
+     "fam": 0,
+     "areaHa": 361.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2901155-1C462A41E0D84CFD8619D625B68CF471",
+     "BA-2921708-7406B637E7244668BFC39482EEF047B8",
+     0.99
+    ]
+   ]
+  },
+  {
+   "id": "BA-2901155-7116DF409EE9421DB2DD59BD16526C2B",
+   "nome": "CEFIR coletivo sem nome (América Dourada)",
+   "mun": "América Dourada",
+   "registros": [
+    {
+     "id": "BA-2901155-7116DF409EE9421DB2DD59BD16526C2B",
+     "nome": "CEFIR coletivo sem nome (América Dourada)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "América Dourada",
+     "fam": 0,
+     "areaHa": 414.5
+    },
+    {
+     "id": "BA-2901155-A58558F7F5D249B59CF65925D2BB04B7",
+     "nome": "CEFIR coletivo sem nome (América Dourada)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "América Dourada",
+     "fam": 0,
+     "areaHa": 414.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2901155-7116DF409EE9421DB2DD59BD16526C2B",
+     "BA-2901155-A58558F7F5D249B59CF65925D2BB04B7",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2903904-0F32A9ADF40A4053AF20DCBD6E34BD04",
+   "nome": "Quilombo Lagoa do Peixe",
+   "mun": "Bom Jesus da Lapa",
+   "registros": [
+    {
+     "id": "BA-2903904-0F32A9ADF40A4053AF20DCBD6E34BD04",
+     "nome": "Quilombo Lagoa do Peixe",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 68,
+     "areaHa": 6700.5
+    },
+    {
+     "id": "qu:Lagoa do Peixe",
+     "nome": "Lagoa do Peixe",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 0,
+     "areaHa": 6702.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2903904-0F32A9ADF40A4053AF20DCBD6E34BD04",
+     "qu:Lagoa do Peixe",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2903904-3140C04A3F054F86885D936B28DEBC6B",
+   "nome": "Comunidade Quilombola Nova Batalhinha",
+   "mun": "Bom Jesus da Lapa",
+   "registros": [
+    {
+     "id": "BA-2903904-3140C04A3F054F86885D936B28DEBC6B",
+     "nome": "Comunidade Quilombola Nova Batalhinha",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 30,
+     "areaHa": 2544.7
+    },
+    {
+     "id": "qu:Nova Batalhinha",
+     "nome": "Nova Batalhinha",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 0,
+     "areaHa": 7536.9
+    },
+    {
+     "id": "BA-2903904-AEE894B75CDF4895ACA61122294692EF",
+     "nome": "CEFIR coletivo sem nome (Bom Jesus da Lapa)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 0,
+     "areaHa": 7384.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2903904-3140C04A3F054F86885D936B28DEBC6B",
+     "BA-2903904-AEE894B75CDF4895ACA61122294692EF",
+     0.98
+    ],
+    [
+     "BA-2903904-3140C04A3F054F86885D936B28DEBC6B",
+     "qu:Nova Batalhinha",
+     1.0
+    ],
+    [
+     "BA-2903904-AEE894B75CDF4895ACA61122294692EF",
+     "qu:Nova Batalhinha",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2903904-E6A825AD1F2B46A0AC5F251E3AE81D08",
+   "nome": "Quilombo Fortaleza",
+   "mun": "Bom Jesus da Lapa",
+   "registros": [
+    {
+     "id": "BA-2903904-E6A825AD1F2B46A0AC5F251E3AE81D08",
+     "nome": "Quilombo Fortaleza",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 87,
+     "areaHa": 20558.0
+    },
+    {
+     "id": "BA-2903904-40C8B3F51E574E16807BD63E61498D17",
+     "nome": "CEFIR coletivo sem nome (Bom Jesus da Lapa)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 0,
+     "areaHa": 23499.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2903904-40C8B3F51E574E16807BD63E61498D17",
+     "BA-2903904-E6A825AD1F2B46A0AC5F251E3AE81D08",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2903904-705DF54425A44E15B6D40B1DDC737B95",
+   "nome": "Quilombo Araça/Volta",
+   "mun": "Bom Jesus da Lapa",
+   "registros": [
+    {
+     "id": "BA-2903904-705DF54425A44E15B6D40B1DDC737B95",
+     "nome": "Quilombo Araça/Volta",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 157,
+     "areaHa": 18976.6
+    },
+    {
+     "id": "qu:Araca/cariaca/ Pato/ Pedras/retiro",
+     "nome": "Araca/cariaca/ Pato/ Pedras/retiro",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 0,
+     "areaHa": 18936.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2903904-705DF54425A44E15B6D40B1DDC737B95",
+     "qu:Araca/cariaca/ Pato/ Pedras/retiro",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2903904-78D6873BD64844C69E53D171D2E5F0C1",
+   "nome": "Quilombo Lagoa das Piranhas",
+   "mun": "Bom Jesus da Lapa",
+   "registros": [
+    {
+     "id": "BA-2903904-78D6873BD64844C69E53D171D2E5F0C1",
+     "nome": "Quilombo Lagoa das Piranhas",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 131,
+     "areaHa": 9957.9
+    },
+    {
+     "id": "qu:Lagoa das Piranhas",
+     "nome": "Lagoa das Piranhas",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Bom Jesus da Lapa",
+     "fam": 0,
+     "areaHa": 9940.1
+    },
+    {
+     "id": "BA-2930758-0AC53C4343EA48579BBF7E37F3B8B172",
+     "nome": "CEFIR coletivo sem nome (Sítio do Mato)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Sítio do Mato",
+     "fam": 0,
+     "areaHa": 9945.3
+    }
+   ],
+   "pares": [
+    [
+     "BA-2903904-78D6873BD64844C69E53D171D2E5F0C1",
+     "BA-2930758-0AC53C4343EA48579BBF7E37F3B8B172",
+     0.99
+    ],
+    [
+     "BA-2903904-78D6873BD64844C69E53D171D2E5F0C1",
+     "qu:Lagoa das Piranhas",
+     0.99
+    ],
+    [
+     "BA-2930758-0AC53C4343EA48579BBF7E37F3B8B172",
+     "qu:Lagoa das Piranhas",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2904902-669E652BD5F648BAB217F314348C9C42",
+   "nome": "Comunidade Quilombola Engenho Novo",
+   "mun": "Cachoeira",
+   "registros": [
+    {
+     "id": "BA-2904902-669E652BD5F648BAB217F314348C9C42",
+     "nome": "Comunidade Quilombola Engenho Novo",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Cachoeira",
+     "fam": 347,
+     "areaHa": 1026.8
+    },
+    {
+     "id": "qu:TQ_EngenhoNovo_Area01",
+     "nome": "TQ_EngenhoNovo_Area01",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Cachoeira",
+     "fam": 0,
+     "areaHa": 503.2
+    },
+    {
+     "id": "qu:TQ_EngenhoNovo_Area02",
+     "nome": "TQ_EngenhoNovo_Area02",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Cachoeira",
+     "fam": 0,
+     "areaHa": 5.9
+    }
+   ],
+   "pares": [
+    [
+     "BA-2904902-669E652BD5F648BAB217F314348C9C42",
+     "qu:TQ_EngenhoNovo_Area01",
+     1.0
+    ],
+    [
+     "BA-2904902-669E652BD5F648BAB217F314348C9C42",
+     "qu:TQ_EngenhoNovo_Area02",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2904902-6EA665E50B4942A782BBD334B2088D3E",
+   "nome": "Comunidade Quilombola Santiago do Iguape",
+   "mun": "Cachoeira",
+   "registros": [
+    {
+     "id": "BA-2904902-6EA665E50B4942A782BBD334B2088D3E",
+     "nome": "Comunidade Quilombola Santiago do Iguape",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Cachoeira",
+     "fam": 200,
+     "areaHa": 1801.6
+    },
+    {
+     "id": "qu:Santiago do Iguape",
+     "nome": "Santiago do Iguape",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Cachoeira",
+     "fam": 0,
+     "areaHa": 1750.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2904902-6EA665E50B4942A782BBD334B2088D3E",
+     "qu:Santiago do Iguape",
+     0.91
+    ]
+   ]
+  },
+  {
+   "id": "BA-2904902-C7D8868A5C9040BC90ECD74FA03E3D18",
+   "nome": "Comunidade Quilombola São Francisco do Paraguaçu",
+   "mun": "Cachoeira",
+   "registros": [
+    {
+     "id": "BA-2904902-C7D8868A5C9040BC90ECD74FA03E3D18",
+     "nome": "Comunidade Quilombola São Francisco do Paraguaçu",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Cachoeira",
+     "fam": 600,
+     "areaHa": 4557.2
+    },
+    {
+     "id": "qu:Sao Francisco do Paraguaçu",
+     "nome": "Sao Francisco do Paraguaçu",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Cachoeira",
+     "fam": 0,
+     "areaHa": 5123.4
+    }
+   ],
+   "pares": [
+    [
+     "BA-2904902-C7D8868A5C9040BC90ECD74FA03E3D18",
+     "qu:Sao Francisco do Paraguaçu",
+     0.99
+    ]
+   ]
+  },
+  {
+   "id": "BA-2905107-A64B201026E54952ABB4DA3D2B28ABBE",
+   "nome": "Comunidade Quilombola Vázea Queimada",
+   "mun": "Caém",
+   "registros": [
+    {
+     "id": "BA-2905107-A64B201026E54952ABB4DA3D2B28ABBE",
+     "nome": "Comunidade Quilombola Vázea Queimada",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caém",
+     "fam": 70,
+     "areaHa": 371.8
+    },
+    {
+     "id": "BA-2905107-3678469AA24E4311A9E8366A7B94C8B1",
+     "nome": "CEFIR coletivo sem nome (Caém)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caém",
+     "fam": 0,
+     "areaHa": 267.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2905107-3678469AA24E4311A9E8366A7B94C8B1",
+     "BA-2905107-A64B201026E54952ABB4DA3D2B28ABBE",
+     0.96
+    ]
+   ]
+  },
+  {
+   "id": "BA-2905107-A3C2D34728544596837B5932C41C3AFD",
+   "nome": "Associacao Quilombola dos Produtores de Mandioca de Bom Jardim e Monteiro",
+   "mun": "Caém",
+   "registros": [
+    {
+     "id": "BA-2905107-A3C2D34728544596837B5932C41C3AFD",
+     "nome": "Associacao Quilombola dos Produtores de Mandioca de Bom Jardim e Monteiro",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caém",
+     "fam": 184,
+     "areaHa": 2224.2
+    },
+    {
+     "id": "BA-2905107-7DEE0E2AC50E4954B48DC9CD352607A0",
+     "nome": "CEFIR coletivo sem nome (Caém)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caém",
+     "fam": 0,
+     "areaHa": 2084.2
+    }
+   ],
+   "pares": [
+    [
+     "BA-2905107-7DEE0E2AC50E4954B48DC9CD352607A0",
+     "BA-2905107-A3C2D34728544596837B5932C41C3AFD",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2905206-1B111DCD309849DA9789A924A7415966",
+   "nome": "Quilombo Vargem do Sal",
+   "mun": "Caetité",
+   "registros": [
+    {
+     "id": "BA-2905206-1B111DCD309849DA9789A924A7415966",
+     "nome": "Quilombo Vargem do Sal",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caetité",
+     "fam": 72,
+     "areaHa": 4064.6
+    },
+    {
+     "id": "BA-2905206-2E6FF4283F044A0488082F000E032D8A",
+     "nome": "CEFIR coletivo sem nome (Caetité)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caetité",
+     "fam": 0,
+     "areaHa": 4106.0
+    }
+   ],
+   "pares": [
+    [
+     "BA-2905206-1B111DCD309849DA9789A924A7415966",
+     "BA-2905206-2E6FF4283F044A0488082F000E032D8A",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2905206-4C2160E772E441498188C563771D5C16",
+   "nome": "Quilombo Lagoa do Mato",
+   "mun": "Caetité",
+   "registros": [
+    {
+     "id": "BA-2905206-4C2160E772E441498188C563771D5C16",
+     "nome": "Quilombo Lagoa do Mato",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caetité",
+     "fam": 98,
+     "areaHa": 1174.7
+    },
+    {
+     "id": "BA-2905206-D965C796721E4DD38EF01F975028EF44",
+     "nome": "CEFIR coletivo sem nome (Caetité)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caetité",
+     "fam": 0,
+     "areaHa": 1174.7
+    }
+   ],
+   "pares": [
+    [
+     "BA-2905206-4C2160E772E441498188C563771D5C16",
+     "BA-2905206-D965C796721E4DD38EF01F975028EF44",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2905206-4D33FAB4171748A5AF4A7730555F84C0",
+   "nome": "Quilombo Sambaiba",
+   "mun": "Caetité",
+   "registros": [
+    {
+     "id": "BA-2905206-4D33FAB4171748A5AF4A7730555F84C0",
+     "nome": "Quilombo Sambaiba",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caetité",
+     "fam": 100,
+     "areaHa": 739.8
+    },
+    {
+     "id": "BA-2905206-D14B3862DCDF43F6BAADF65661006CF5",
+     "nome": "CEFIR coletivo sem nome (Caetité)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Caetité",
+     "fam": 0,
+     "areaHa": 1791.4
+    }
+   ],
+   "pares": [
+    [
+     "BA-2905206-4D33FAB4171748A5AF4A7730555F84C0",
+     "BA-2905206-D14B3862DCDF43F6BAADF65661006CF5",
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "BA-2906006-C4314E7DE75C4DD680D79B101C8CBF8B",
+   "nome": "Comunidade Algodões",
+   "mun": "Campo Formoso",
+   "registros": [
+    {
+     "id": "BA-2906006-C4314E7DE75C4DD680D79B101C8CBF8B",
+     "nome": "Comunidade Algodões",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Campo Formoso",
+     "fam": 34,
+     "areaHa": 5203.3
+    },
+    {
+     "id": "BA-2906006-3DFF78DBADF847338D732657ADAC4460",
+     "nome": "CEFIR coletivo sem nome (Campo Formoso)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Campo Formoso",
+     "fam": 0,
+     "areaHa": 8565.5
+    },
+    {
+     "id": "BA-2906006-A29D5D9C1BF54391A09A379CC843F8FF",
+     "nome": "CEFIR coletivo sem nome (Campo Formoso)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Campo Formoso",
+     "fam": 0,
+     "areaHa": 8565.5
+    },
+    {
+     "id": "BA-2906006-CC3AB5A50A3940CD959272B7CBFBC4A8",
+     "nome": "CEFIR coletivo sem nome (Campo Formoso)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Campo Formoso",
+     "fam": 0,
+     "areaHa": 8565.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2906006-3DFF78DBADF847338D732657ADAC4460",
+     "BA-2906006-A29D5D9C1BF54391A09A379CC843F8FF",
+     1.0
+    ],
+    [
+     "BA-2906006-3DFF78DBADF847338D732657ADAC4460",
+     "BA-2906006-C4314E7DE75C4DD680D79B101C8CBF8B",
+     1.0
+    ],
+    [
+     "BA-2906006-3DFF78DBADF847338D732657ADAC4460",
+     "BA-2906006-CC3AB5A50A3940CD959272B7CBFBC4A8",
+     1.0
+    ],
+    [
+     "BA-2906006-A29D5D9C1BF54391A09A379CC843F8FF",
+     "BA-2906006-C4314E7DE75C4DD680D79B101C8CBF8B",
+     1.0
+    ],
+    [
+     "BA-2906006-A29D5D9C1BF54391A09A379CC843F8FF",
+     "BA-2906006-CC3AB5A50A3940CD959272B7CBFBC4A8",
+     1.0
+    ],
+    [
+     "BA-2906006-C4314E7DE75C4DD680D79B101C8CBF8B",
+     "BA-2906006-CC3AB5A50A3940CD959272B7CBFBC4A8",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2906006-8C63F3C618E445459D1D5B42A5082716",
+   "nome": "Lagoa Branca / Tabua / Tenente / Salgado",
+   "mun": "Campo Formoso",
+   "registros": [
+    {
+     "id": "BA-2906006-8C63F3C618E445459D1D5B42A5082716",
+     "nome": "Lagoa Branca / Tabua / Tenente / Salgado",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Campo Formoso",
+     "fam": 100,
+     "areaHa": 273.9
+    },
+    {
+     "id": "BA-2906006-A3DEA9B9C0ED4A49B925184AD3D6143E",
+     "nome": "CEFIR coletivo sem nome (Campo Formoso)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Campo Formoso",
+     "fam": 0,
+     "areaHa": 11682.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2906006-8C63F3C618E445459D1D5B42A5082716",
+     "BA-2906006-A3DEA9B9C0ED4A49B925184AD3D6143E",
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "BA-2907202-20C6E16E48714DC997730E1FDEF9A0EE",
+   "nome": "Tabuleiro / Ipueira",
+   "mun": "Casa Nova",
+   "registros": [
+    {
+     "id": "BA-2907202-20C6E16E48714DC997730E1FDEF9A0EE",
+     "nome": "Tabuleiro / Ipueira",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Casa Nova",
+     "fam": 48,
+     "areaHa": 4845.7
+    },
+    {
+     "id": "BA-2907202-3E54E86F8CC44BE1BC09739CBE250A2D",
+     "nome": "CEFIR coletivo sem nome (Casa Nova)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Casa Nova",
+     "fam": 0,
+     "areaHa": 5511.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2907202-20C6E16E48714DC997730E1FDEF9A0EE",
+     "BA-2907202-3E54E86F8CC44BE1BC09739CBE250A2D",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2907202-6FA4252D83324E938F192A0A47E8C71C",
+   "nome": "Comunidade de Fundo de Pasto Serrinha das Imagens",
+   "mun": "Casa Nova",
+   "registros": [
+    {
+     "id": "BA-2907202-6FA4252D83324E938F192A0A47E8C71C",
+     "nome": "Comunidade de Fundo de Pasto Serrinha das Imagens",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Casa Nova",
+     "fam": 24,
+     "areaHa": 1982.1
+    },
+    {
+     "id": "BA-2907202-8BD73B641EC44EBB9BCD43BA7C9755BB",
+     "nome": "CEFIR coletivo sem nome (Casa Nova)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Casa Nova",
+     "fam": 0,
+     "areaHa": 1982.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2907202-6FA4252D83324E938F192A0A47E8C71C",
+     "BA-2907202-8BD73B641EC44EBB9BCD43BA7C9755BB",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2908705-174620B5DD2F4EDAB61D814030B25822",
+   "nome": "Territorio Remanescente Quilombola de Tamboril",
+   "mun": "Condeúba",
+   "registros": [
+    {
+     "id": "BA-2908705-174620B5DD2F4EDAB61D814030B25822",
+     "nome": "Territorio Remanescente Quilombola de Tamboril",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Condeúba",
+     "fam": 149,
+     "areaHa": 3336.0
+    },
+    {
+     "id": "BA-2908705-8448514CD2434561ACD6BDAB632103D3",
+     "nome": "CEFIR coletivo sem nome (Condeúba)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Condeúba",
+     "fam": 0,
+     "areaHa": 3336.0
+    }
+   ],
+   "pares": [
+    [
+     "BA-2908705-174620B5DD2F4EDAB61D814030B25822",
+     "BA-2908705-8448514CD2434561ACD6BDAB632103D3",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2910503-664586FAC7424A7592C04B09B077B9B2",
+   "nome": "Comunidade Quilombola Fazenda Porteiras",
+   "mun": "Entre Rios",
+   "registros": [
+    {
+     "id": "BA-2910503-664586FAC7424A7592C04B09B077B9B2",
+     "nome": "Comunidade Quilombola Fazenda Porteiras",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Entre Rios",
+     "fam": 42,
+     "areaHa": 15.5
+    },
+    {
+     "id": "qu:Fazenda Porteiras",
+     "nome": "Fazenda Porteiras",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Entre Rios",
+     "fam": 0,
+     "areaHa": 1961.9
+    }
+   ],
+   "pares": [
+    [
+     "BA-2910503-664586FAC7424A7592C04B09B077B9B2",
+     "qu:Fazenda Porteiras",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2910859-9A934C1600294C21BD2FA16E132FF8E3",
+   "nome": "Comunidade Quilombola Barreira",
+   "mun": "Filadélfia",
+   "registros": [
+    {
+     "id": "BA-2910859-9A934C1600294C21BD2FA16E132FF8E3",
+     "nome": "Comunidade Quilombola Barreira",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Filadélfia",
+     "fam": 56,
+     "areaHa": 20.7
+    },
+    {
+     "id": "BA-2910859-0B30C1D656614A859E114B9CC67D57D2",
+     "nome": "Comunidade Quilombola Macaco",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Filadélfia",
+     "fam": 50,
+     "areaHa": 157.8
+    },
+    {
+     "id": "qu:Tijuaçu",
+     "nome": "Tijuaçu",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Senhor do Bonfim",
+     "fam": 0,
+     "areaHa": 8524.3
+    }
+   ],
+   "pares": [
+    [
+     "BA-2910859-0B30C1D656614A859E114B9CC67D57D2",
+     "qu:Tijuaçu",
+     1.0
+    ],
+    [
+     "BA-2910859-9A934C1600294C21BD2FA16E132FF8E3",
+     "qu:Tijuaçu",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2914505-63E315D75EBA45F7B95F403B9B2A7E47",
+   "nome": "Comunidade Quilombola Tapera Melão",
+   "mun": "Irará",
+   "registros": [
+    {
+     "id": "BA-2914505-63E315D75EBA45F7B95F403B9B2A7E47",
+     "nome": "Comunidade Quilombola Tapera Melão",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Irará",
+     "fam": 160,
+     "areaHa": 400.3
+    },
+    {
+     "id": "BA-2914505-441EE82943C344CC8F945C2C6D6DE8FE",
+     "nome": "CEFIR coletivo sem nome (Irará)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Irará",
+     "fam": 0,
+     "areaHa": 400.3
+    }
+   ],
+   "pares": [
+    [
+     "BA-2914505-441EE82943C344CC8F945C2C6D6DE8FE",
+     "BA-2914505-63E315D75EBA45F7B95F403B9B2A7E47",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2914901-5304E5798E6F4ABF921E1F8987527570",
+   "nome": "Comunidade Quilombola do Fojo",
+   "mun": "Itacaré",
+   "registros": [
+    {
+     "id": "BA-2914901-5304E5798E6F4ABF921E1F8987527570",
+     "nome": "Comunidade Quilombola do Fojo",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Itacaré",
+     "fam": 70,
+     "areaHa": 1371.1
+    },
+    {
+     "id": "qu:Fojo",
+     "nome": "Fojo",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Itacaré",
+     "fam": 0,
+     "areaHa": 1374.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2914901-5304E5798E6F4ABF921E1F8987527570",
+     "qu:Fojo",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2917508-F6144998CB3E4CD1B2F5870BC934B800",
+   "nome": "Comunidade Quilombola Barroção de Cima",
+   "mun": "Jacobina",
+   "registros": [
+    {
+     "id": "BA-2917508-F6144998CB3E4CD1B2F5870BC934B800",
+     "nome": "Comunidade Quilombola Barroção de Cima",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Jacobina",
+     "fam": 70,
+     "areaHa": 226.5
+    },
+    {
+     "id": "BA-2917508-18D8E12E15AA47FF91CCC4DBCCF6A140",
+     "nome": "CEFIR coletivo sem nome (Jacobina)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Jacobina",
+     "fam": 0,
+     "areaHa": 226.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2917508-18D8E12E15AA47FF91CCC4DBCCF6A140",
+     "BA-2917508-F6144998CB3E4CD1B2F5870BC934B800",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2917508-A4208C100D344F9980C06676A1BA505B",
+   "nome": "Comunidade Quilombola Barroção de Baixo",
+   "mun": "Jacobina",
+   "registros": [
+    {
+     "id": "BA-2917508-A4208C100D344F9980C06676A1BA505B",
+     "nome": "Comunidade Quilombola Barroção de Baixo",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Jacobina",
+     "fam": 40,
+     "areaHa": 529.1
+    },
+    {
+     "id": "BA-2917508-45D56B15F6F14066A616678D93441741",
+     "nome": "CEFIR coletivo sem nome (Jacobina)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Jacobina",
+     "fam": 0,
+     "areaHa": 529.1
+    },
+    {
+     "id": "BA-2917508-63E142308A6B44AD8BD3385124363E1F",
+     "nome": "CEFIR coletivo sem nome (Jacobina)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Jacobina",
+     "fam": 0,
+     "areaHa": 529.1
+    },
+    {
+     "id": "BA-2917508-7D5FA4AD830A44EAA56827B0C4C1923F",
+     "nome": "CEFIR coletivo sem nome (Jacobina)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Jacobina",
+     "fam": 0,
+     "areaHa": 529.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2917508-45D56B15F6F14066A616678D93441741",
+     "BA-2917508-63E142308A6B44AD8BD3385124363E1F",
+     1.0
+    ],
+    [
+     "BA-2917508-45D56B15F6F14066A616678D93441741",
+     "BA-2917508-7D5FA4AD830A44EAA56827B0C4C1923F",
+     1.0
+    ],
+    [
+     "BA-2917508-45D56B15F6F14066A616678D93441741",
+     "BA-2917508-A4208C100D344F9980C06676A1BA505B",
+     1.0
+    ],
+    [
+     "BA-2917508-63E142308A6B44AD8BD3385124363E1F",
+     "BA-2917508-7D5FA4AD830A44EAA56827B0C4C1923F",
+     1.0
+    ],
+    [
+     "BA-2917508-63E142308A6B44AD8BD3385124363E1F",
+     "BA-2917508-A4208C100D344F9980C06676A1BA505B",
+     1.0
+    ],
+    [
+     "BA-2917508-7D5FA4AD830A44EAA56827B0C4C1923F",
+     "BA-2917508-A4208C100D344F9980C06676A1BA505B",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2919306-3FEEC81D896348849A533C6F7B808F52",
+   "nome": "Comunidade Quilombola de Iuna",
+   "mun": "Lençóis",
+   "registros": [
+    {
+     "id": "BA-2919306-3FEEC81D896348849A533C6F7B808F52",
+     "nome": "Comunidade Quilombola de Iuna",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Lençóis",
+     "fam": 28,
+     "areaHa": 1413.6
+    },
+    {
+     "id": "qu:Iúna",
+     "nome": "Iúna",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Lençóis",
+     "fam": 0,
+     "areaHa": 1409.2
+    }
+   ],
+   "pares": [
+    [
+     "BA-2919306-3FEEC81D896348849A533C6F7B808F52",
+     "qu:Iúna",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "qu:Pau D'arco e Parateca",
+   "nome": "Pau D'arco e Parateca",
+   "mun": "Malhada",
+   "registros": [
+    {
+     "id": "qu:Pau D'arco e Parateca",
+     "nome": "Pau D'arco e Parateca",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Malhada",
+     "fam": 0,
+     "areaHa": 51234.0
+    },
+    {
+     "id": "BA-2920205-4616BAE1CC084A15B2547B711DADA997",
+     "nome": "CEFIR coletivo sem nome (Malhada)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Malhada",
+     "fam": 0,
+     "areaHa": 41618.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2920205-4616BAE1CC084A15B2547B711DADA997",
+     "qu:Pau D'arco e Parateca",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "qu:Salamina Putumuju",
+   "nome": "Salamina Putumuju",
+   "mun": "Maragogipe",
+   "registros": [
+    {
+     "id": "qu:Salamina Putumuju",
+     "nome": "Salamina Putumuju",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Maragogipe",
+     "fam": 0,
+     "areaHa": 2058.0
+    },
+    {
+     "id": "BA-2920601-541BF41FFB13466FAD117BD50EA92639",
+     "nome": "CEFIR coletivo sem nome (Maragogipe)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Maragogipe",
+     "fam": 0,
+     "areaHa": 2061.9
+    }
+   ],
+   "pares": [
+    [
+     "BA-2920601-541BF41FFB13466FAD117BD50EA92639",
+     "qu:Salamina Putumuju",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2922052-3185116BC426466CA25A87408EC2CE36",
+   "nome": "Comunidade Remanescente de Quilombo de Lagoa Preta",
+   "mun": "Mulungu do Morro",
+   "registros": [
+    {
+     "id": "BA-2922052-3185116BC426466CA25A87408EC2CE36",
+     "nome": "Comunidade Remanescente de Quilombo de Lagoa Preta",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Mulungu do Morro",
+     "fam": 186,
+     "areaHa": 509.6
+    },
+    {
+     "id": "BA-2922052-DD45B155F30A4B2FA055E1A46FDDED97",
+     "nome": "CEFIR coletivo sem nome (Mulungu do Morro)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Mulungu do Morro",
+     "fam": 0,
+     "areaHa": 509.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2922052-3185116BC426466CA25A87408EC2CE36",
+     "BA-2922052-DD45B155F30A4B2FA055E1A46FDDED97",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "qu:Fazenda Jatoba",
+   "nome": "Fazenda Jatoba",
+   "mun": "Muquém do São Francisco",
+   "registros": [
+    {
+     "id": "qu:Fazenda Jatoba",
+     "nome": "Fazenda Jatoba",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Muquém do São Francisco",
+     "fam": 0,
+     "areaHa": 14472.2
+    },
+    {
+     "id": "BA-2922250-3394A4D28BBE48AB8E3CDC053E52245D",
+     "nome": "CEFIR coletivo sem nome (Muquém do São Francisco)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Muquém do São Francisco",
+     "fam": 0,
+     "areaHa": 14482.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2922250-3394A4D28BBE48AB8E3CDC053E52245D",
+     "qu:Fazenda Jatoba",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2924405-1B6E74379E8747D5BE460584C69500F1",
+   "nome": "Comunidade Lagoa de Cima",
+   "mun": "Pilão Arcado",
+   "registros": [
+    {
+     "id": "BA-2924405-1B6E74379E8747D5BE460584C69500F1",
+     "nome": "Comunidade Lagoa de Cima",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 90,
+     "areaHa": 5350.5
+    },
+    {
+     "id": "BA-2924405-3B925F5571E94119B6B88EDFAFB0A3E3",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 5316.5
+    },
+    {
+     "id": "BA-2924405-6649E4441B5844D1A0DBF138BD520119",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 5316.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2924405-1B6E74379E8747D5BE460584C69500F1",
+     "BA-2924405-3B925F5571E94119B6B88EDFAFB0A3E3",
+     1.0
+    ],
+    [
+     "BA-2924405-1B6E74379E8747D5BE460584C69500F1",
+     "BA-2924405-6649E4441B5844D1A0DBF138BD520119",
+     1.0
+    ],
+    [
+     "BA-2924405-3B925F5571E94119B6B88EDFAFB0A3E3",
+     "BA-2924405-6649E4441B5844D1A0DBF138BD520119",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2924405-32CFA41E9547491BA33224376E161488",
+   "nome": "Comunidades Agreste e Saco",
+   "mun": "Pilão Arcado",
+   "registros": [
+    {
+     "id": "BA-2924405-32CFA41E9547491BA33224376E161488",
+     "nome": "Comunidades Agreste e Saco",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 40,
+     "areaHa": 3792.5
+    },
+    {
+     "id": "BA-2924405-62EACCE1234A45FCA9C0BB5C60454E9E",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 4967.0
+    },
+    {
+     "id": "BA-2924405-6A99C84F77D14A398F6844441FDD0FF6",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 4967.0
+    },
+    {
+     "id": "BA-2924405-F4480A72F64648E7AD95D33B254297EF",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 4967.0
+    }
+   ],
+   "pares": [
+    [
+     "BA-2924405-32CFA41E9547491BA33224376E161488",
+     "BA-2924405-62EACCE1234A45FCA9C0BB5C60454E9E",
+     1.0
+    ],
+    [
+     "BA-2924405-32CFA41E9547491BA33224376E161488",
+     "BA-2924405-6A99C84F77D14A398F6844441FDD0FF6",
+     1.0
+    ],
+    [
+     "BA-2924405-32CFA41E9547491BA33224376E161488",
+     "BA-2924405-F4480A72F64648E7AD95D33B254297EF",
+     1.0
+    ],
+    [
+     "BA-2924405-62EACCE1234A45FCA9C0BB5C60454E9E",
+     "BA-2924405-6A99C84F77D14A398F6844441FDD0FF6",
+     1.0
+    ],
+    [
+     "BA-2924405-62EACCE1234A45FCA9C0BB5C60454E9E",
+     "BA-2924405-F4480A72F64648E7AD95D33B254297EF",
+     1.0
+    ],
+    [
+     "BA-2924405-6A99C84F77D14A398F6844441FDD0FF6",
+     "BA-2924405-F4480A72F64648E7AD95D33B254297EF",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2924405-FD2C4126B34D4E2F8F19146B5E060B3E",
+   "nome": "Comunidade Caldeirão do Boi",
+   "mun": "Pilão Arcado",
+   "registros": [
+    {
+     "id": "BA-2924405-FD2C4126B34D4E2F8F19146B5E060B3E",
+     "nome": "Comunidade Caldeirão do Boi",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 50,
+     "areaHa": 2033.2
+    },
+    {
+     "id": "BA-2924405-432AA222FE974517BFCE34AE24E31E76",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 2033.2
+    }
+   ],
+   "pares": [
+    [
+     "BA-2924405-432AA222FE974517BFCE34AE24E31E76",
+     "BA-2924405-FD2C4126B34D4E2F8F19146B5E060B3E",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2924405-E388F65459484AD4878D3C5F862A0AFB",
+   "nome": "Comunidade de Fundo de Pasto Pontal",
+   "mun": "Pilão Arcado",
+   "registros": [
+    {
+     "id": "BA-2924405-E388F65459484AD4878D3C5F862A0AFB",
+     "nome": "Comunidade de Fundo de Pasto Pontal",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 100,
+     "areaHa": 9565.1
+    },
+    {
+     "id": "BA-2924405-F14657CC6D0448FEA972E0C0CB675150",
+     "nome": "CEFIR coletivo sem nome (Pilão Arcado)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Pilão Arcado",
+     "fam": 0,
+     "areaHa": 9868.2
+    }
+   ],
+   "pares": [
+    [
+     "BA-2924405-E388F65459484AD4878D3C5F862A0AFB",
+     "BA-2924405-F14657CC6D0448FEA972E0C0CB675150",
+     0.99
+    ]
+   ]
+  },
+  {
+   "id": "BA-2926400-E55535FF884A4D028A714A226A7B0F9E",
+   "nome": "Comunidade Quilombola Agreste",
+   "mun": "Riacho de Santana",
+   "registros": [
+    {
+     "id": "BA-2926400-E55535FF884A4D028A714A226A7B0F9E",
+     "nome": "Comunidade Quilombola Agreste",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Riacho de Santana",
+     "fam": 113,
+     "areaHa": 3891.8
+    },
+    {
+     "id": "BA-2926400-8AEE2C107A014566AB66D68D544FD3F4",
+     "nome": "CEFIR coletivo sem nome (Riacho de Santana)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Riacho de Santana",
+     "fam": 0,
+     "areaHa": 3891.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2926400-8AEE2C107A014566AB66D68D544FD3F4",
+     "BA-2926400-E55535FF884A4D028A714A226A7B0F9E",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2926400-D4C01653DC1942ADB19EC7468A5EE638",
+   "nome": "Comunidade Quilombola de Sambaiba",
+   "mun": "Riacho de Santana",
+   "registros": [
+    {
+     "id": "BA-2926400-D4C01653DC1942ADB19EC7468A5EE638",
+     "nome": "Comunidade Quilombola de Sambaiba",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Riacho de Santana",
+     "fam": 85,
+     "areaHa": 2508.1
+    },
+    {
+     "id": "qu:Sambaíba",
+     "nome": "Sambaíba",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Riacho de Santana",
+     "fam": 0,
+     "areaHa": 2505.0
+    },
+    {
+     "id": "BA-2926400-CFA535DCEEC44B2C88E8DEB12C1EAE5F",
+     "nome": "CEFIR coletivo sem nome (Riacho de Santana)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Riacho de Santana",
+     "fam": 0,
+     "areaHa": 2508.1
+    }
+   ],
+   "pares": [
+    [
+     "BA-2926400-CFA535DCEEC44B2C88E8DEB12C1EAE5F",
+     "BA-2926400-D4C01653DC1942ADB19EC7468A5EE638",
+     1.0
+    ],
+    [
+     "BA-2926400-CFA535DCEEC44B2C88E8DEB12C1EAE5F",
+     "qu:Sambaíba",
+     1.0
+    ],
+    [
+     "BA-2926400-D4C01653DC1942ADB19EC7468A5EE638",
+     "qu:Sambaíba",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2926400-E0A1F45101394DD7B2C11AF92E0E24D3",
+   "nome": "Quilombo Mata do Sape",
+   "mun": "Riacho de Santana",
+   "registros": [
+    {
+     "id": "BA-2926400-E0A1F45101394DD7B2C11AF92E0E24D3",
+     "nome": "Quilombo Mata do Sape",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Riacho de Santana",
+     "fam": 53,
+     "areaHa": 2639.9
+    },
+    {
+     "id": "qu:Mata do Sapé",
+     "nome": "Mata do Sapé",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Riacho de Santana",
+     "fam": 0,
+     "areaHa": 2636.7
+    }
+   ],
+   "pares": [
+    [
+     "BA-2926400-E0A1F45101394DD7B2C11AF92E0E24D3",
+     "qu:Mata do Sapé",
+     0.99
+    ]
+   ]
+  },
+  {
+   "id": "BA-2926707-823723F4F72243BA97FEF4C5EC073D87",
+   "nome": "Território Remanescente Quilombola de Barra, Bananal e Riacho das Pedras",
+   "mun": "Rio de Contas",
+   "registros": [
+    {
+     "id": "BA-2926707-823723F4F72243BA97FEF4C5EC073D87",
+     "nome": "Território Remanescente Quilombola de Barra, Bananal e Riacho das Pedras",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Rio de Contas",
+     "fam": 159,
+     "areaHa": 1293.6
+    },
+    {
+     "id": "qu:Barra e Bananal",
+     "nome": "Barra e Bananal",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Rio de Contas",
+     "fam": 0,
+     "areaHa": 1295.9
+    },
+    {
+     "id": "BA-2926707-DB8D1689176244D1A41B47B51BEA4633",
+     "nome": "CEFIR coletivo sem nome (Rio de Contas)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Rio de Contas",
+     "fam": 0,
+     "areaHa": 1293.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2926707-823723F4F72243BA97FEF4C5EC073D87",
+     "BA-2926707-DB8D1689176244D1A41B47B51BEA4633",
+     1.0
+    ],
+    [
+     "BA-2926707-823723F4F72243BA97FEF4C5EC073D87",
+     "qu:Barra e Bananal",
+     1.0
+    ],
+    [
+     "BA-2926707-DB8D1689176244D1A41B47B51BEA4633",
+     "qu:Barra e Bananal",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2929909-575224560CAF4F1BB7DD068B890717F4",
+   "nome": "Territorio Remanescente Quilombola Olhos D'agua do Basilio",
+   "mun": "Seabra",
+   "registros": [
+    {
+     "id": "BA-2929909-575224560CAF4F1BB7DD068B890717F4",
+     "nome": "Territorio Remanescente Quilombola Olhos D'agua do Basilio",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Seabra",
+     "fam": 84,
+     "areaHa": 5045.3
+    },
+    {
+     "id": "qu:Olhos Dagua do Basílio",
+     "nome": "Olhos Dagua do Basílio",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Seabra",
+     "fam": 0,
+     "areaHa": 4828.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2929909-575224560CAF4F1BB7DD068B890717F4",
+     "qu:Olhos Dagua do Basílio",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2929909-5EAF3331EB2F4A4D99253E3D8DB8A974",
+   "nome": "Territorio Remanescente Quilombola do Capão das Gamelas",
+   "mun": "Seabra",
+   "registros": [
+    {
+     "id": "BA-2929909-5EAF3331EB2F4A4D99253E3D8DB8A974",
+     "nome": "Territorio Remanescente Quilombola do Capão das Gamelas",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Seabra",
+     "fam": 120,
+     "areaHa": 1314.4
+    },
+    {
+     "id": "qu:Capao das Gamelas",
+     "nome": "Capao das Gamelas",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Seabra",
+     "fam": 0,
+     "areaHa": 1310.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2929909-5EAF3331EB2F4A4D99253E3D8DB8A974",
+     "qu:Capao das Gamelas",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2929909-D1CDCA0E7C654F6F912B7F0E78C2551D",
+   "nome": "Territorio Remanescente Quilombola de Morro Redondo e Vizinhanca",
+   "mun": "Seabra",
+   "registros": [
+    {
+     "id": "BA-2929909-D1CDCA0E7C654F6F912B7F0E78C2551D",
+     "nome": "Territorio Remanescente Quilombola de Morro Redondo e Vizinhanca",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Seabra",
+     "fam": 57,
+     "areaHa": 5068.5
+    },
+    {
+     "id": "qu:Morro Redondo",
+     "nome": "Morro Redondo",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Seabra",
+     "fam": 0,
+     "areaHa": 5052.7
+    }
+   ],
+   "pares": [
+    [
+     "BA-2929909-D1CDCA0E7C654F6F912B7F0E78C2551D",
+     "qu:Morro Redondo",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2929909-FB202B83329A4787BB5472D2B61ACE02",
+   "nome": "Territorio Remanescente Quilombola Amigos do Agreste",
+   "mun": "Seabra",
+   "registros": [
+    {
+     "id": "BA-2929909-FB202B83329A4787BB5472D2B61ACE02",
+     "nome": "Territorio Remanescente Quilombola Amigos do Agreste",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Seabra",
+     "fam": 90,
+     "areaHa": 2333.1
+    },
+    {
+     "id": "qu:Agreste",
+     "nome": "Agreste",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Seabra",
+     "fam": 0,
+     "areaHa": 2329.4
+    }
+   ],
+   "pares": [
+    [
+     "BA-2929909-FB202B83329A4787BB5472D2B61ACE02",
+     "qu:Agreste",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "qu:Dandá",
+   "nome": "Dandá",
+   "mun": "Simões Filho",
+   "registros": [
+    {
+     "id": "qu:Dandá",
+     "nome": "Dandá",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Simões Filho",
+     "fam": 0,
+     "areaHa": 347.6
+    },
+    {
+     "id": "BA-2930709-0F8BDA13AE1E4B2B91337E4AE8F38E7F",
+     "nome": "CEFIR coletivo sem nome (Simões Filho)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Simões Filho",
+     "fam": 0,
+     "areaHa": 348.3
+    }
+   ],
+   "pares": [
+    [
+     "BA-2930709-0F8BDA13AE1E4B2B91337E4AE8F38E7F",
+     "qu:Dandá",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2930709-DB187392E63C4137803D624E9DACD8BF",
+   "nome": "Comunidade Quilombola Pitanga dos Palmares",
+   "mun": "Simões Filho",
+   "registros": [
+    {
+     "id": "BA-2930709-DB187392E63C4137803D624E9DACD8BF",
+     "nome": "Comunidade Quilombola Pitanga dos Palmares",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Simões Filho",
+     "fam": 289,
+     "areaHa": 854.2
+    },
+    {
+     "id": "qu:Pitanga de Palmares",
+     "nome": "Pitanga de Palmares",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Simões Filho",
+     "fam": 0,
+     "areaHa": 849.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2930709-DB187392E63C4137803D624E9DACD8BF",
+     "qu:Pitanga de Palmares",
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "BA-2930758-9486C14A0E7242708889CD934E2146CD",
+   "nome": "Comunidade Quilombola de Mangal e Barro Vermelho",
+   "mun": "Sítio do Mato",
+   "registros": [
+    {
+     "id": "BA-2930758-9486C14A0E7242708889CD934E2146CD",
+     "nome": "Comunidade Quilombola de Mangal e Barro Vermelho",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Sítio do Mato",
+     "fam": 146,
+     "areaHa": 9034.8
+    },
+    {
+     "id": "qu:Mangal e Barro Vermelho",
+     "nome": "Mangal e Barro Vermelho",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Sítio do Mato",
+     "fam": 0,
+     "areaHa": 9019.7
+    },
+    {
+     "id": "BA-2930758-DCF2424345ED4E5989A8C88040013557",
+     "nome": "CEFIR coletivo sem nome (Sítio do Mato)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Sítio do Mato",
+     "fam": 0,
+     "areaHa": 9034.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2930758-9486C14A0E7242708889CD934E2146CD",
+     "BA-2930758-DCF2424345ED4E5989A8C88040013557",
+     1.0
+    ],
+    [
+     "BA-2930758-9486C14A0E7242708889CD934E2146CD",
+     "qu:Mangal e Barro Vermelho",
+     1.0
+    ],
+    [
+     "BA-2930758-DCF2424345ED4E5989A8C88040013557",
+     "qu:Mangal e Barro Vermelho",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2932002-BB1C24461D8D4BE9B476DFB1B5297CB9",
+   "nome": "Testa Branca",
+   "mun": "Uauá",
+   "registros": [
+    {
+     "id": "BA-2932002-BB1C24461D8D4BE9B476DFB1B5297CB9",
+     "nome": "Testa Branca",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Uauá",
+     "fam": 167,
+     "areaHa": 5230.6
+    },
+    {
+     "id": "BA-2932002-690916C427234EEEAC54CB8D80D56647",
+     "nome": "CEFIR coletivo sem nome (Uauá)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Uauá",
+     "fam": 0,
+     "areaHa": 5275.5
+    },
+    {
+     "id": "BA-2932002-963576A8C0694B848DF26E9C481458BC",
+     "nome": "CEFIR coletivo sem nome (Uauá)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Uauá",
+     "fam": 0,
+     "areaHa": 5275.5
+    },
+    {
+     "id": "BA-2932002-A697F663C27D43ADA606992549C38A52",
+     "nome": "CEFIR coletivo sem nome (Uauá)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Uauá",
+     "fam": 0,
+     "areaHa": 5275.5
+    },
+    {
+     "id": "BA-2932002-F790EFE2086B46FCBB193D5442FCF2FC",
+     "nome": "CEFIR coletivo sem nome (Uauá)",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Uauá",
+     "fam": 0,
+     "areaHa": 5275.5
+    }
+   ],
+   "pares": [
+    [
+     "BA-2932002-690916C427234EEEAC54CB8D80D56647",
+     "BA-2932002-963576A8C0694B848DF26E9C481458BC",
+     1.0
+    ],
+    [
+     "BA-2932002-690916C427234EEEAC54CB8D80D56647",
+     "BA-2932002-A697F663C27D43ADA606992549C38A52",
+     1.0
+    ],
+    [
+     "BA-2932002-690916C427234EEEAC54CB8D80D56647",
+     "BA-2932002-BB1C24461D8D4BE9B476DFB1B5297CB9",
+     1.0
+    ],
+    [
+     "BA-2932002-690916C427234EEEAC54CB8D80D56647",
+     "BA-2932002-F790EFE2086B46FCBB193D5442FCF2FC",
+     1.0
+    ],
+    [
+     "BA-2932002-963576A8C0694B848DF26E9C481458BC",
+     "BA-2932002-A697F663C27D43ADA606992549C38A52",
+     1.0
+    ],
+    [
+     "BA-2932002-963576A8C0694B848DF26E9C481458BC",
+     "BA-2932002-BB1C24461D8D4BE9B476DFB1B5297CB9",
+     1.0
+    ],
+    [
+     "BA-2932002-963576A8C0694B848DF26E9C481458BC",
+     "BA-2932002-F790EFE2086B46FCBB193D5442FCF2FC",
+     1.0
+    ],
+    [
+     "BA-2932002-A697F663C27D43ADA606992549C38A52",
+     "BA-2932002-BB1C24461D8D4BE9B476DFB1B5297CB9",
+     1.0
+    ],
+    [
+     "BA-2932002-A697F663C27D43ADA606992549C38A52",
+     "BA-2932002-F790EFE2086B46FCBB193D5442FCF2FC",
+     1.0
+    ],
+    [
+     "BA-2932002-BB1C24461D8D4BE9B476DFB1B5297CB9",
+     "BA-2932002-F790EFE2086B46FCBB193D5442FCF2FC",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2933307-7232BA88812A44B5B37156F5A7931CC2",
+   "nome": "Territorio Remanescente Quilombola Barreiro do Rio Pardo",
+   "mun": "Vitória da Conquista",
+   "registros": [
+    {
+     "id": "BA-2933307-7232BA88812A44B5B37156F5A7931CC2",
+     "nome": "Territorio Remanescente Quilombola Barreiro do Rio Pardo",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Vitória da Conquista",
+     "fam": 30,
+     "areaHa": 144.6
+    },
+    {
+     "id": "qu:Barreiro do Rio Pardo",
+     "nome": "Barreiro do Rio Pardo",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Vitória da Conquista",
+     "fam": 0,
+     "areaHa": 144.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2933307-7232BA88812A44B5B37156F5A7931CC2",
+     "qu:Barreiro do Rio Pardo",
+     0.99
+    ]
+   ]
+  },
+  {
+   "id": "BA-2933307-8D6FBB4C5CC3437B892838015538B4DC",
+   "nome": "Territorio Remanescente Quilombola da Comunidade de Velame",
+   "mun": "Vitória da Conquista",
+   "registros": [
+    {
+     "id": "BA-2933307-8D6FBB4C5CC3437B892838015538B4DC",
+     "nome": "Territorio Remanescente Quilombola da Comunidade de Velame",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Vitória da Conquista",
+     "fam": 50,
+     "areaHa": 261.5
+    },
+    {
+     "id": "qu:Velame",
+     "nome": "Velame",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Vitória da Conquista",
+     "fam": 0,
+     "areaHa": 1893.6
+    }
+   ],
+   "pares": [
+    [
+     "BA-2933307-8D6FBB4C5CC3437B892838015538B4DC",
+     "qu:Velame",
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "BA-2933604-0998D1340D4A493693DA640FA1849B94",
+   "nome": "Comunidade Remanescente de Quilombo dos Vicentes",
+   "mun": "Xique-Xique",
+   "registros": [
+    {
+     "id": "BA-2933604-0998D1340D4A493693DA640FA1849B94",
+     "nome": "Comunidade Remanescente de Quilombo dos Vicentes",
+     "tipo": "CEFIR coletivo (PCT)",
+     "mun": "Xique-Xique",
+     "fam": 59,
+     "areaHa": 392.5
+    },
+    {
+     "id": "qu:Vicentes",
+     "nome": "Vicentes",
+     "tipo": "Território quilombola (INCRA)",
+     "mun": "Xique-Xique",
+     "fam": 0,
+     "areaHa": 355.8
+    }
+   ],
+   "pares": [
+    [
+     "BA-2933604-0998D1340D4A493693DA640FA1849B94",
+     "qu:Vicentes",
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "ti:Barra Velha do Monte Pascoal",
+   "nome": "TI Barra Velha do Monte Pascoal",
+   "mun": "Porto Seguro",
+   "registros": [
+    {
+     "id": "ti:Barra Velha do Monte Pascoal",
+     "nome": "TI Barra Velha do Monte Pascoal",
+     "tipo": "Terra indígena",
+     "mun": "Porto Seguro",
+     "fam": 0,
+     "areaHa": 52725.6
+    },
+    {
+     "id": "ti:Barra Velha",
+     "nome": "TI Barra Velha",
+     "tipo": "Terra indígena",
+     "mun": "Porto Seguro",
+     "fam": 0,
+     "areaHa": 9020.4
+    }
+   ],
+   "pares": [
+    [
+     "ti:Barra Velha",
+     "ti:Barra Velha do Monte Pascoal",
+     1.0
+    ]
+   ]
+  }
+ ]
+}

@@ -20,15 +20,6 @@
   },
   {
    "data": "2026-11-30",
-   "id": "BA-2903904-40C8B3F51E574E16807BD63E61498D17",
-   "nome": "CEFIR coletivo sem nome (Bom Jesus da Lapa)",
-   "tipo": "Novo processo minerário",
-   "texto": "Novo processo minerário 871536/2026 sobre o território: requerimento de pesquisa (mármore)",
-   "nivel": 2,
-   "grave": false
-  },
-  {
-   "data": "2026-11-30",
    "id": "BA-2903904-E6A825AD1F2B46A0AC5F251E3AE81D08",
    "nome": "Quilombo Fortaleza",
    "tipo": "Novo processo minerário",
@@ -323,21 +314,12 @@
    "texto": "Processo 871273/2026: requerimento de pesquisa → autorização de pesquisa",
    "nivel": 2,
    "grave": false
-  },
-  {
-   "data": "2026-11-30",
-   "id": "qu:Morro Redondo",
-   "nome": "Morro Redondo",
-   "tipo": "Novo processo minerário",
-   "texto": "Novo processo minerário 871619/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
-   "nivel": 1,
-   "grave": false
   }
  ],
  "atualizadoEm": "2026-11-30",
  "ultimaExecucao": {
   "data": "2026-11-30",
-  "novos": 37,
+  "novos": 35,
   "graves": 1
  }
 }

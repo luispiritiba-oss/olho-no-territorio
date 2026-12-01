@@ -115,7 +115,7 @@ footer{margin-top:24px;font-size:13.5px;color:var(--mute)}
   <div id="app"><p class="loading">Carregando a situação dos territórios…</p></div>
 
   <footer>
-    <p>Critérios iguais aos do índice do aplicativo (v3): <b>conflito provável</b> = mineração com extração autorizada sobre o território; parque eólico, usina solar, linha de transmissão ou subestação (em qualquer fase, inclusive planejada) dentro do território; sobreposição com unidade de conservação de proteção integral; ou desmatamento de mais de 5% do território nos últimos 5 anos. <b>Ameaça</b> = mineração em pesquisa, pedido ou oferta sobre o território; energia a até 5 km; ou desmatamento entre 2% e 5%. O desmatamento usa a cópia do MapBiomas guardada no app (grade de ~1,1 km), por isso é aproximado em territórios pequenos.</p>
+    <p>Critérios iguais aos do índice do aplicativo (v3): <b>conflito provável</b> = mineração com extração autorizada sobre o território; parque eólico, usina solar, linha de transmissão ou subestação (em qualquer fase, inclusive planejada) dentro do território; sobreposição com unidade de conservação de proteção integral; ou desmatamento de mais de 5% do território nos últimos 5 anos. <b>Ameaça</b> = mineração em pesquisa, pedido ou oferta sobre o território; energia a até 5 km; ou desmatamento entre 2% e 5%. Cada território é contado uma vez só, mesmo quando aparece em mais de um cadastro (CEFIR repetido, ou CEFIR e INCRA para o mesmo quilombo: quando ao menos 80% de um está dentro do outro). O desmatamento usa a cópia do MapBiomas guardada no app (grade de ~1,1 km), por isso é aproximado em territórios pequenos.</p>
     <p>Estar perto de um processo ou projeto não significa que haverá obra ou mina. A página mostra o que as bases públicas indicam; os registros feitos pelas comunidades ficam no painel da equipe.</p>
   </footer>
   </div>
@@ -240,6 +240,7 @@ function pick(id){
   $("det").innerHTML=`<div class="det" tabindex="-1" id="detbox"><span class="chip ${NIV[r.nivel].k}">${NIV[r.nivel].n}</span>
     <h3 style="margin-top:8px">${esc(r.nome)}</h3><p class="meta">${esc(r.tipo)} · ${esc(r.seg)}${r.mun?" · "+esc(r.mun):""}${r.fam?" · "+r.fam+" famílias":""} · ${fmt(Math.round(r.areaHa))} ha${r.id.startsWith("BA-")?" · CAR "+esc(r.id):""}</p>
     <div class="mz">Marco zero (${dBR(S.marcoZero)}): <b>${r.nivel0==null?"território ainda não estava na base":NIV[r.nivel0].n}</b>${r.desdeMZ&&r.desdeMZ.length?` · ${r.desdeMZ.length} mudança(s) desde então`:" · sem mudanças desde então"}</div>
+    ${r.registros?`<div class="mz">Este território aparece em ${r.registros.length} cadastros, contados aqui uma vez só: ${r.registros.map(x=>esc(x.nome)+" ("+esc(x.tipo.replace(" (PCT)","").replace(" (INCRA)"," do INCRA"))+(x.id.startsWith("BA-")?", CAR "+esc(x.id):"")+")").join("; ")}.</div>`:""}
     ${lst("Conflito",r.conflito)}${lst("Ameaça",r.ameaca)}
     ${it.min&&it.min.length?lst(`Processos minerários sobre o território (${it.min.length})`,it.min.slice(0,15).map(m=>`${m.k}: ${fase(m.fase)}${m.subs?" ("+fase(m.subs)+")":""}`).concat(it.min.length>15?[`e mais ${it.min.length-15}`]:[])):""}
     ${[...(it.en||[]),...(it.lt||[]),...(it.se||[])].length?lst("Energia dentro ou a até 5 km",[...(it.en||[]),...(it.lt||[]),...(it.se||[])].sort((a,b)=>a.d-b.d).slice(0,15).map(e=>`${e.tipo} ${e.nome} (${fase(e.fase)}) · ${e.d===0?"dentro do território":String(e.d).replace(".",",")+" km"}`)):""}
@@ -249,9 +250,9 @@ function pick(id){
   table();const d=$("detbox");if(d){d.scrollIntoView({behavior:"smooth",block:"nearest"});d.focus({preventScroll:true});}
 }
 function csv(){
-  const H=["territorio","tipo","segmento","municipio","familias","area_ha","situacao","situacao_marco_zero","conflito","ameaca","desmatamento_5anos_pct","processos_minerarios","energia_ate_5km","mudancas_desde_marco_zero","codigo"];
+  const H=["territorio","tipo","segmento","municipio","familias","area_ha","situacao","situacao_marco_zero","conflito","ameaca","desmatamento_5anos_pct","processos_minerarios","energia_ate_5km","mudancas_desde_marco_zero","codigo","outros_cadastros_do_mesmo_territorio"];
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const L=[H.join(";")].concat(filtered().map(r=>[r.nome,r.tipo,r.seg,r.mun,r.fam||"",Math.round(r.areaHa),NIV[r.nivel].n,r.nivel0==null?"":NIV[r.nivel0].n,r.conflito.join(" | "),r.ameaca.join(" | "),r.desm?String(r.desm.pct).replace(".",","):"",(r.itens.min||[]).length,[...(r.itens.en||[]),...(r.itens.lt||[]),...(r.itens.se||[])].length,(r.desdeMZ||[]).join(" | "),r.id].map(q).join(";")));
+  const L=[H.join(";")].concat(filtered().map(r=>[r.nome,r.tipo,r.seg,r.mun,r.fam||"",Math.round(r.areaHa),NIV[r.nivel].n,r.nivel0==null?"":NIV[r.nivel0].n,r.conflito.join(" | "),r.ameaca.join(" | "),r.desm?String(r.desm.pct).replace(".",","):"",(r.itens.min||[]).length,[...(r.itens.en||[]),...(r.itens.lt||[]),...(r.itens.se||[])].length,(r.desdeMZ||[]).join(" | "),r.id,(r.registros||[]).slice(1).map(x=>x.nome+" ("+x.id+")").join(" | ")].map(q).join(";")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download=`territorios-em-alerta-${S.atualizadoEm}.csv`;a.click();
 }
 

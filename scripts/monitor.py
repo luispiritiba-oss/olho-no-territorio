@@ -24,8 +24,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from geo import Shape, bb_ov, bb_pad, dist_km, intersects, pts_in_poly, area_ha, kx, KY  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-D = os.path.join(ROOT, "d")
-OUT = os.path.join(D, "monitor")
+D = os.environ.get("OT_D") or os.path.join(ROOT, "d")
+OUT = os.environ.get("OT_OUT") or os.path.join(D, "monitor")
 AMEACA_KM = 5
 PERDA_CONFLITO, PERDA_AMEACA, ANOS = 5, 2, 5
 
@@ -254,6 +254,77 @@ def avaliar(T, sh, area, mins, en, lt, se, ucpi, desm):
     return dict(nivel=nivel, conflito=C, ameaca=A, desm=perda, itens=itens)
 
 
+def classificar(itens, perda):
+    """Textos e nível a partir dos itens (usado também para os territórios juntados)."""
+    C, A = [], []
+    mi = itens.get("min", [])
+    ex = [m for m in mi if m["st"] == "ex"]
+    if ex:
+        C.append(f"Mineração com extração autorizada sobre o território ({len(ex)})")
+    if len(mi) - len(ex):
+        A.append(f"Mineração em pesquisa, pedido ou oferta sobre o território ({len(mi) - len(ex)})")
+    for chave, rot in (("en", "Energia eólica ou solar"), ("lt", "Linha de transmissão"), ("se", "Subestação")):
+        L = itens.get(chave, [])
+        dentro = [x for x in L if x["d"] == 0]
+        if dentro:
+            C.append(f"{rot} {'cruzando o' if chave == 'lt' else 'dentro do'} território ({len(dentro)})")
+        if len(L) - len(dentro):
+            A.append(f"{rot} a até {AMEACA_KM} km do território ({len(L) - len(dentro)})")
+    if itens.get("uc"):
+        C.append(f"Sobreposição com unidade de conservação de proteção integral ({len(itens['uc'])})")
+    if perda:
+        txt = f"Desmatamento de {perda['pct']:.1f}% do território entre {perda['de']} e {perda['ate']} (MapBiomas)".replace(".", ",")
+        if perda["pct"] > PERDA_CONFLITO:
+            C.append(txt)
+        elif perda["pct"] >= PERDA_AMEACA:
+            A.append(txt)
+    return 2 if C else 1 if A else 0, C, A
+
+
+JUNTAR_MIN = 0.8  # mesmo território quando ao menos 80% de um registro está dentro do outro
+
+
+def _fracao_dentro(a, b):
+    """Parte (0 a 1) da área de a que está dentro de b, por uma grade de 30 x 30 pontos."""
+    w, s, e, n = a.bb
+    P = np.array([(x, y) for x in np.linspace(w, e, 30) for y in np.linspace(s, n, 30)])
+    dentro = pts_in_poly(P, a.rings)
+    return 0.0 if not dentro.any() else float(pts_in_poly(P[dentro], b.rings).mean())
+
+
+def agrupar(T, shapes):
+    """Junta registros que são o mesmo território (CEFIR repetido, CEFIR + INCRA, partes de uma TI).
+    Ajustes da equipe em d/monitor/grupos-ajustes.json: {"separar": [id, ...], "juntar": [[id, id], ...]}."""
+    aj = load_json(os.path.join(OUT, "grupos-ajustes.json"), {}) or {}
+    separar = set(aj.get("separar", []))
+    ids = [t["id"] for t in T]
+    pai = {i: i for i in ids}
+
+    def raiz(x):
+        while pai[x] != x:
+            pai[x] = pai[pai[x]]
+            x = pai[x]
+        return x
+    pares = {}
+    for i, a in enumerate(ids):
+        if a in separar:
+            continue
+        for b in ids[i + 1:]:
+            if b in separar or not bb_ov(shapes[a].bb, shapes[b].bb) or not intersects(shapes[a], shapes[b]):
+                continue
+            f = max(_fracao_dentro(shapes[a], shapes[b]), _fracao_dentro(shapes[b], shapes[a]))
+            if f >= JUNTAR_MIN:
+                pai[raiz(a)] = raiz(b)
+                pares[(a, b)] = round(f, 2)
+    for a, b in aj.get("juntar", []):
+        if a in pai and b in pai:
+            pai[raiz(a)] = raiz(b)
+    G = {}
+    for i in ids:
+        G.setdefault(raiz(i), []).append(i)
+    return list(G.values()), pares
+
+
 def resumo(estado):
     r = {"total": 0, "conflito": 0, "ameaca": 0, "sem": 0, "porTipo": {}, "porCriterio": {}}
     for t in estado.values():
@@ -319,16 +390,53 @@ def main():
     fontes = load_json(os.path.join(D, "fontes.json"), {})
     mins, en, lt, se, ucpi = carregar_objetos(B)
     desm = Desm()
-    estado = {}
-    for i, t in enumerate(territorios(B)):
+    reg, shapes = {}, {}
+    TT = territorios(B)
+    for i, t in enumerate(TT):
         sh = Shape(t["g"])
+        shapes[t["id"]] = sh
         area = area_ha(sh.rings)
         r = avaliar(t, sh, area, mins, en, lt, se, ucpi, desm)
         c = sh.V.mean(axis=0)
-        estado[t["id"]] = dict(nome=t["nome"], tipo=t["tipo"], seg=t["seg"], mun=t["mun"], fam=t["fam"],
-                               areaHa=round(area, 1), c=[round(float(c[0]), 4), round(float(c[1]), 4)], **r)
+        reg[t["id"]] = dict(nome=t["nome"], tipo=t["tipo"], seg=t["seg"], mun=t["mun"], fam=t["fam"],
+                            areaHa=round(area, 1), c=[round(float(c[0]), 4), round(float(c[1]), 4)], **r)
         if i % 100 == 0:
-            print(f"{i} territórios avaliados", flush=True)
+            print(f"{i} registros avaliados", flush=True)
+
+    # um território pode estar em mais de um cadastro: junta os registros repetidos
+    grupos, pares = agrupar(TT, shapes)
+
+    def prioridade(i):
+        t = reg[i]
+        tem_nome = not t["nome"].startswith("CEFIR coletivo sem nome")
+        return (t["tipo"].startswith("CEFIR") and tem_nome, tem_nome, t["fam"] or 0, t["areaHa"])
+    estado, repetidos = {}, []
+    for g in grupos:
+        g = sorted(g, key=prioridade, reverse=True)
+        p = dict(reg[g[0]])
+        if len(g) > 1:
+            itens = {}
+            for i in g:
+                for ch, L in reg[i]["itens"].items():
+                    dic = {x["k"]: x for x in itens.get(ch, [])}
+                    for x in L:
+                        if x["k"] not in dic or x.get("d", 0) < dic[x["k"]].get("d", 0):
+                            dic[x["k"]] = x
+                    itens[ch] = sorted(dic.values(), key=lambda x: x["k"])
+            maior = max(g, key=lambda i: reg[i]["areaHa"])
+            p["itens"], p["desm"] = itens, reg[maior]["desm"]
+            p["nivel"], p["conflito"], p["ameaca"] = classificar(itens, p["desm"])
+            p["fam"] = max(reg[i]["fam"] or 0 for i in g)
+            p["areaHa"] = reg[maior]["areaHa"]
+            p["registros"] = [dict(id=i, nome=reg[i]["nome"], tipo=reg[i]["tipo"], mun=reg[i]["mun"], fam=reg[i]["fam"], areaHa=reg[i]["areaHa"]) for i in g]
+            if any(i.startswith("qu:") for i in g) and not g[0].startswith("qu:"):
+                p["tambemINCRA"] = [reg[i]["nome"] for i in g if i.startswith("qu:")]
+            repetidos.append(dict(id=g[0], nome=p["nome"], mun=p["mun"], registros=p["registros"],
+                                  pares=[[a, b, f] for (a, b), f in pares.items() if a in g and b in g]))
+        estado[g[0]] = p
+    save_json(os.path.join(OUT, "grupos.json"), dict(regra=f"mesmo território quando ao menos {int(JUNTAR_MIN * 100)}% de um registro está dentro do outro",
+                                                     registros=len(reg), territorios=len(estado), grupos=repetidos), compact=False)
+    print(f"{len(reg)} registros → {len(estado)} territórios ({len(repetidos)} grupos juntados)", flush=True)
 
     ref = {k: (v.get("dataLeitura") if isinstance(v, dict) else None) for k, v in (fontes.get("bases") or {}).items()}
     mz_p = os.path.join(OUT, "marco-zero.json")
