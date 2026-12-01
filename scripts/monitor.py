@@ -271,6 +271,7 @@ def resumo(estado):
 
 
 ROT = {"min": "processo minerário", "en": "empreendimento de energia", "lt": "linha de transmissão", "se": "subestação", "uc": "UC de proteção integral"}
+NOVO = {"min": "Novo processo minerário", "en": "Novo empreendimento de energia", "lt": "Nova linha de transmissão", "se": "Nova subestação", "uc": "Nova sobreposição com UC de proteção integral"}
 
 
 def comparar(antes, agora, data):
@@ -296,7 +297,7 @@ def comparar(antes, agora, data):
                     else:
                         txt = f"Sobreposição com {x['nome']}"
                         grave = True
-                    alertas.append(dict(data=data, id=tid, nome=t["nome"], tipo="Novo " + ROT[ch], texto=txt, nivel=t["nivel"], grave=grave))
+                    alertas.append(dict(data=data, id=tid, nome=t["nome"], tipo=NOVO[ch], texto=txt, nivel=t["nivel"], grave=grave))
                 elif ch == "min" and o.get("fase") != x.get("fase"):
                     alertas.append(dict(data=data, id=tid, nome=t["nome"], tipo="Mudança de fase na mineração",
                                         texto=f"Processo {x['k']}: {o['fase'].lower()} → {x['fase'].lower()}", nivel=t["nivel"], grave=x["st"] == "ex"))
@@ -333,8 +334,15 @@ def main():
     mz_p = os.path.join(OUT, "marco-zero.json")
     sit_p = os.path.join(OUT, "situacao.json")
     al_p = os.path.join(OUT, "alertas.json")
+    ant_p = os.path.join(OUT, "situacao-anterior.json")
     mz = load_json(mz_p)
     anterior = load_json(sit_p)
+    # rodar de novo no mesmo dia compara com o mesmo ponto de partida (não apaga os alertas do dia)
+    if anterior and anterior.get("atualizadoEm") == data:
+        anterior = load_json(ant_p)
+    elif anterior:
+        save_json(ant_p, anterior)
+    criado_agora = mz is None
     hist = load_json(al_p, {"alertas": []})
 
     if mz is None:
@@ -348,7 +356,7 @@ def main():
         novos = comparar(base_cmp, estado, data)
         hist["alertas"] = novos + [a for a in hist["alertas"] if a["data"] != data]
 
-    desde = comparar(mz["territorios"], estado, data) if mz["criadoEm"] != data else []
+    desde = [] if criado_agora else comparar(mz["territorios"], estado, data)
     por_t = {}
     for a in desde:
         por_t.setdefault(a["id"], []).append(a["texto"])
