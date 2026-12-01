@@ -91,10 +91,21 @@ def _completar_cadeia(host):
         if not urls:
             break
         raw = urllib.request.urlopen(urllib.request.Request(urls[0], headers=UA), timeout=60).read()
-        try:
-            cert = x509.load_der_x509_certificate(raw)
-        except ValueError:
-            cert = x509.load_pem_x509_certificate(raw)
+        cert = None
+        for carregar in (x509.load_der_x509_certificate, x509.load_pem_x509_certificate):
+            try:
+                cert = carregar(raw)
+                break
+            except ValueError:
+                pass
+        if cert is None:  # pacote PKCS#7 (.p7b/.p7c), comum em autoridades brasileiras
+            from cryptography.hazmat.primitives.serialization import pkcs7
+            try:
+                lst = pkcs7.load_der_pkcs7_certificates(raw)
+            except ValueError:
+                lst = pkcs7.load_pem_pkcs7_certificates(raw)
+            pems += [c.public_bytes(Encoding.PEM).decode() for c in lst]
+            break
         pems.append(cert.public_bytes(Encoding.PEM).decode())
         if cert.issuer == cert.subject:
             break
@@ -248,7 +259,11 @@ def aneis(geom):
 
 def atualizar_cefir(B):
     sicar = wfs_todos(SICAR, "sicar:sicar_imoveis_ba", "tipo_imovel IN ('PCT','AST')")
-    inema = wfs_todos(INEMA, "Vetor_Recortes_Tematicos:cefir_pct_territorio_inema", version="1.0.0")
+    try:
+        inema = wfs_todos(INEMA, "Vetor_Recortes_Tematicos:cefir_pct_territorio_inema", version="1.0.0")
+        inema_ok = True
+    except Exception:  # noqa: BLE001  (o INEMA costuma recusar acesso de fora do Brasil)
+        inema, inema_ok = [], False
     conferir("CEFIR coletivo (SICAR)", len(B["carc"]), len(sicar))
     nomes = {}
     for f in inema:
@@ -280,6 +295,11 @@ def atualizar_cefir(B):
                      round(float(p.get("area") or 0), 1), round(float(p.get("m_fiscal") or 0), 2), (p.get("dat_criacao") or "")[:10], cod, enc(rings), liga,
                      nm[0] if nm else (o[10] if o and len(o) > 10 else ""), nm[1] if nm else (o[11] if o and len(o) > 11 else ""),
                      nm[2] if nm else (o[12] if o and len(o) > 12 else 0)])
+    if not inema_ok:  # sem o INEMA, mantém os territórios que tinham vindo só dele
+        for cod, o in old.items():
+            if cod not in vistos and len(o) > 10 and o[10]:
+                novo.append(o)
+                vistos.add(cod)
     for cod, (n, s, fam, f) in nomes.items():  # territórios do INEMA que não estão no SICAR
         if cod in vistos:
             continue
@@ -289,6 +309,8 @@ def atualizar_cefir(B):
             novo.append(["PCT", (p.get("status") or "")[:2].upper(), "", p.get("municipio") or "", round(float(p.get("area_regis") or 0), 1),
                          float(p.get("qtd_modfis") or 0), "", cod, enc(rings), "", n, s, fam])
     B["carc"] = novo
+    if not inema_ok:
+        return f"{len(novo)} CEFIR coletivos pelo SICAR; o INEMA não respondeu, então nomes, segmentos e famílias continuam os da leitura anterior (precisa rodar no computador para atualizar os nomes)"
     B["carcFonte"] = f"Nomes, segmentos e famílias dos CEFIR coletivos: INEMA/GeoBahia, camada Vetor_Recortes_Tematicos:cefir_pct_territorio_inema, lida em {dt.date.fromisoformat(hoje()).strftime('%d/%m/%Y')}"
     return f"{len(novo)} CEFIR coletivos ({sum(1 for r in novo if r[0] == 'PCT')} PCT)"
 
