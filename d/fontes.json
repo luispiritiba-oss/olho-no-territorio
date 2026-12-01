@@ -69,6 +69,18 @@
    "data": "2026-11-30",
    "modo": "mensal",
    "ok": [
+    "energia: sem mudanças nas camadas da EPE"
+   ],
+   "falhas": [
+    "mineracao: https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0/query: Unable to load PEM file. See https://cryptography.io/en/latest/faq/#why-can-t-i-import-my-pem-file for more details. MalformedFraming",
+    "cefir: http://geoserver.inema.ba.gov.br/geoserver/wfs: <urlopen error [Errno 110] Connection timed out>"
+   ],
+   "avisos": []
+  },
+  {
+   "data": "2026-11-30",
+   "modo": "mensal",
+   "ok": [
     "energia: assinatura das camadas da EPE registrada"
    ],
    "falhas": [
