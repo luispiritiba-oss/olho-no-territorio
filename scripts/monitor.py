@@ -380,6 +380,23 @@ def main():
                                            melhoraram=sum(1 for k, t in estado.items() if k in mz["territorios"] and t["nivel"] < mz["territorios"][k]["nivel"])),
                territorios=estado)
     save_json(sit_p, sit)
+    # retrato de cada atualização (para o boletim semestral/anual comparar começo e fim do período)
+    h_p = os.path.join(OUT, "historico.json")
+    H = load_json(h_p, {"retratos": {}})
+
+    def retrato(est):
+        fam = {0: 0, 1: 0, 2: 0}
+        for t in est.values():
+            fam[t["nivel"]] += t.get("fam") or 0
+        r = resumo(est)
+        return {"resumo": {k: r[k] for k in ("total", "conflito", "ameaca", "sem")}, "porTipo": r["porTipo"], "porCriterio": r["porCriterio"],
+                "famConflito": fam[2], "famAmeaca": fam[1], "n": {k: t["nivel"] for k, t in est.items()}}
+    if mz["criadoEm"] not in H["retratos"]:
+        H["retratos"][mz["criadoEm"]] = dict(retrato(mz["territorios"]), marcoZero=True)
+    if not criado_agora:
+        chave = data + "b" if H["retratos"].get(data, {}).get("marcoZero") else data
+        H["retratos"][chave] = dict(retrato(estado), data=data)
+    save_json(h_p, H)
     hist["atualizadoEm"] = data
     hist["ultimaExecucao"] = dict(data=data, novos=len(novos), graves=sum(1 for a in novos if a["grave"]))
     save_json(al_p, hist, compact=False)
