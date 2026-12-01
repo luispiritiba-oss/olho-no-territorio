@@ -1,21 +1,23 @@
 {
  "versao": "2026-11-30",
  "atualizadoEm": "2026-11-30",
- "proximaAtualizacao": "2027-01-01",
+ "proximaAtualizacao": "2026-12-01",
  "bases": {
   "mineracao": {
    "nome": "Processos minerários",
    "fonte": "ANM – SIGMINE",
    "dataLeitura": "2026-10-23",
    "frequencia": "mensal",
-   "auto": true
+   "auto": true,
+   "falhaEm": "2026-11-30"
   },
   "cefir": {
    "nome": "CEFIR coletivos (PCT e assentamentos no CAR)",
    "fonte": "SICAR (limites) e INEMA/GeoBahia (nomes, segmento e famílias)",
    "dataLeitura": "2026-11-13",
    "frequencia": "mensal",
-   "auto": true
+   "auto": true,
+   "falhaEm": "2026-11-30"
   },
   "energia": {
    "nome": "Parques eólicos, usinas solares, linhas de transmissão e subestações",
@@ -62,5 +64,116 @@
   "fogoColecao": 5,
   "verificadoEm": "2026-11-30"
  },
- "execucoes": []
+ "execucoes": [
+  {
+   "data": "2026-11-30",
+   "modo": "mensal",
+   "ok": [
+    "energia: assinatura das camadas da EPE registrada"
+   ],
+   "falhas": [
+    "mineracao: https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0/query: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+    "cefir: https://geoserver.car.gov.br/geoserver/sicar/wfs: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>"
+   ],
+   "avisos": []
+  }
+ ],
+ "epeAssinatura": {
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/0 EOL - Base Existente": [
+   408,
+   "097ca7fc0d"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/1 UFV - Base Existente": [
+   200,
+   "caf1b1d0ed"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/2 UHE - Base Existente": [
+   17,
+   "50ae594974"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/3 PCH - Base Existente": [
+   24,
+   "f5512fedba"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/4 CGH - Base Existente": [
+   13,
+   "3ddd30b694"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/5 UTE Biomassa - Base Existente": [
+   11,
+   "b1f782db9e"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/6 UTE Fóssil - Base Existente": [
+   11,
+   "a934edd216"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/7 UTE Nuclear - Base Existente": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/8 Subestações - Base Existente": [
+   157,
+   "d31f2f51d6"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/9 Linhas de Transmissão - Base Existente": [
+   342,
+   "75818a4887"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/10 Subsistema do Sistema Interligado Nacional": [
+   10,
+   "1d0a79b104"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Existente/MapServer/11 Unidades da Federação": [
+   10,
+   "1d0a79b104"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/0 EOL - Expansão Planejada": [
+   27,
+   "91f02a3e81"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/1 UFV - Expansão Planejada": [
+   34,
+   "45fc373001"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/2 UHE - Expansão Planejada": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/3 PCH - Expansão Planejada": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/4 CGH - Expansão Planejada": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/5 UTE Biomassa - Expansão Planejada": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/6 UTE Fóssil - Expansão Planejada": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/7 UTE Nuclear - Expansão Planejada": [
+   0,
+   "d41d8cd98f"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/8 Subestações - Expansão Planejada": [
+   54,
+   "a02c5bb6d5"
+  ],
+  "SMA/Webmap_EPE_Sistema_Eletrico_Planejado/MapServer/9 Linhas de Transmissão - Expansão Planejada": [
+   107,
+   "633d953eb3"
+  ],
+  "Hosted/SIGA_Eolica_Solar/FeatureServer/0 SIGA_EOL_UFV2": [
+   735,
+   "ae695d4a3d"
+  ],
+  "Hosted/Polig_parque2025/FeatureServer/0 Polig_parque2025": [
+   1096,
+   "690256a3e8"
+  ]
+ }
 }
