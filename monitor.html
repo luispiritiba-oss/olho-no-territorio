@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Territórios em alerta · Olho no Território</title>
+<title>Painel de monitoramento · Olho no Território</title>
 <meta name="description" content="Marco zero e acompanhamento mensal dos territórios tradicionais da Bahia: quantos estão em conflito ou sob ameaça e o que mudou.">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,22 +81,34 @@ td .rowbtn:hover,td .rowbtn:focus-visible{text-decoration:underline;color:var(--
 .mz{font-size:14px;padding:8px 10px;border-radius:10px;background:#f1f5f2;margin:8px 0}
 .count{font-size:14px;color:var(--mute);margin:6px 0 0}
 footer{margin-top:24px;font-size:13.5px;color:var(--mute)}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{width:72px;height:auto;border-radius:10px;flex:none}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:0 0 14px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;min-height:44px;padding:10px 16px;font:700 16px var(--f-b);color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#reg iframe{width:100%;border:0;min-height:900px;display:block;background:transparent}
 .loading{padding:30px;text-align:center;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>Territórios em alerta</h1>
+    <div class="brand"><img src="icons/campanha.jpg" alt="Campanha Permanente em Defesa dos Territórios Tradicionais" width="554" height="463"><div>
+      <h1>Painel de monitoramento</h1>
       <p class="sub">Situação dos territórios tradicionais da Bahia (CEFIR coletivos de povos e comunidades tradicionais, terras indígenas e territórios quilombolas) a partir do marco zero, com o que mudou a cada atualização das bases.</p>
-    </div>
+    </div></div>
     <nav class="nav" aria-label="Outras páginas">
       <a class="btn" href="./">Abrir o aplicativo</a>
       <button type="button" class="btn" id="csv">Baixar planilha (CSV)</button>
     </nav>
   </header>
 
+  <div class="tabs" role="tablist" aria-label="Partes do painel">
+    <button type="button" role="tab" id="tab-terr" aria-controls="terr" aria-selected="true">Acompanhamento territorial</button>
+    <button type="button" role="tab" id="tab-reg" aria-controls="reg" aria-selected="false" tabindex="-1">Registros do aplicativo (controle)</button>
+  </div>
+  <div id="terr" role="tabpanel" aria-labelledby="tab-terr">
   <section class="datas" id="datas" aria-label="Data das informações"><span>Carregando as datas das bases…</span></section>
 
   <div id="app"><p class="loading">Carregando a situação dos territórios…</p></div>
@@ -105,6 +117,10 @@ footer{margin-top:24px;font-size:13.5px;color:var(--mute)}
     <p>Critérios iguais aos do índice do aplicativo (v3): <b>conflito provável</b> = mineração com extração autorizada sobre o território; parque eólico, usina solar, linha de transmissão ou subestação (em qualquer fase, inclusive planejada) dentro do território; sobreposição com unidade de conservação de proteção integral; ou desmatamento de mais de 5% do território nos últimos 5 anos. <b>Ameaça</b> = mineração em pesquisa, pedido ou oferta sobre o território; energia a até 5 km; ou desmatamento entre 2% e 5%. O desmatamento usa a cópia do MapBiomas guardada no app (grade de ~1,1 km), por isso é aproximado em territórios pequenos.</p>
     <p>Estar perto de um processo ou projeto não significa que haverá obra ou mina. A página mostra o que as bases públicas indicam; os registros feitos pelas comunidades ficam no painel da equipe.</p>
   </footer>
+  </div>
+  <div id="reg" role="tabpanel" aria-labelledby="tab-reg" hidden>
+    <p class="note">Registros de campo, consultas, relatórios e territórios enviados pelo aplicativo para a planilha do projeto. Pede a chave do painel da equipe.</p>
+  </div>
 </div>
 <script>
 (function(){
@@ -237,6 +253,21 @@ function csv(){
   const L=[H.join(";")].concat(filtered().map(r=>[r.nome,r.tipo,r.seg,r.mun,r.fam||"",Math.round(r.areaHa),NIV[r.nivel].n,r.nivel0==null?"":NIV[r.nivel0].n,r.conflito.join(" | "),r.ameaca.join(" | "),r.desm?String(r.desm.pct).replace(".",","):"",(r.itens.min||[]).length,[...(r.itens.en||[]),...(r.itens.lt||[]),...(r.itens.se||[])].length,(r.desdeMZ||[]).join(" | "),r.id].map(q).join(";")));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download=`territorios-em-alerta-${S.atualizadoEm}.csv`;a.click();
 }
+
+/* abas: acompanhamento territorial (início) e registros do aplicativo (painel da equipe) */
+function aba(qual,foco){
+  const reg=qual==="reg";
+  $("terr").hidden=reg;$("reg").hidden=!reg;$("csv").hidden=reg;
+  $("tab-terr").setAttribute("aria-selected",String(!reg));$("tab-reg").setAttribute("aria-selected",String(reg));
+  $("tab-terr").tabIndex=reg?-1:0;$("tab-reg").tabIndex=reg?0:-1;
+  if(reg&&!$("regframe")){const f=document.createElement("iframe");f.id="regframe";f.title="Registros do aplicativo";f.src="painel.html?embed=1";$("reg").appendChild(f);
+    setInterval(()=>{try{const h=f.contentDocument.documentElement.scrollHeight;if(h&&Math.abs(h-f.offsetHeight)>4)f.style.height=h+"px";}catch(e){}},500);}
+  const h=reg?"#registros":"";if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);
+  if(foco)$(reg?"tab-reg":"tab-terr").focus();
+}
+$("tab-terr").onclick=()=>aba("terr");$("tab-reg").onclick=()=>aba("reg");
+document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();aba($("tab-reg").getAttribute("aria-selected")==="true"?"terr":"reg",true);}});
+if(location.hash==="#registros")aba("reg");
 
 (async()=>{
   try{
