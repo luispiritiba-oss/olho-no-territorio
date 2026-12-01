@@ -1,9 +1,343 @@
 {
- "alertas": [],
+ "alertas": [
+  {
+   "data": "2026-11-30",
+   "id": "BA-2900702-8BDEE96BDC514123B656A4B75B8C0D37",
+   "nome": "Comunidade Quilombola Fazenda Cangula",
+   "tipo": "Mudança de fase na mineração",
+   "texto": "Processo 871149/2026: requerimento de pesquisa → autorização de pesquisa",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2902054-A5A60396E14548A2B3E738E178643437",
+   "nome": "Comunidade Quilombola Olho D`água",
+   "tipo": "Novo linha de transmissão",
+   "texto": "Linha de transmissão LT 230 kV Itabaianinha - Catu, C1 (existente) a 5,0 km do território",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2903904-40C8B3F51E574E16807BD63E61498D17",
+   "nome": "CEFIR coletivo sem nome (Bom Jesus da Lapa)",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871536/2026 sobre o território: requerimento de pesquisa (mármore)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2903904-E6A825AD1F2B46A0AC5F251E3AE81D08",
+   "nome": "Quilombo Fortaleza",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871536/2026 sobre o território: requerimento de pesquisa (mármore)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2904050-5EFF30096B114279B6653C44CD3711A6",
+   "nome": "Territorio Remanescente de Quilombo Baixa Vistosa",
+   "tipo": "Mudança de fase na mineração",
+   "texto": "Processo 871404/2026: requerimento de pesquisa → autorização de pesquisa",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2905206-502ECDAE176C4BFE8CB494768E33CD40",
+   "nome": "Quilombo Olho D'agua",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870103/2021 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2905909-0DEFA776C5714641B297C4B271D44870",
+   "nome": "Baixão Grande",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870431/2020 sobre o território: autorização de pesquisa (fosfato)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2908705-30246361700042A5AF62FBDFF19F7CDF",
+   "nome": "Territorio Remanescentede Quilombola de Passagem do Meio",
+   "tipo": "Mudança de situação",
+   "texto": "Conflito provável → Ameaça territorial",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2908705-32BDF3A0C03D4D57AEAF9A8B31441E0A",
+   "nome": "Territorio Remanescente Quilombola Sape, Sossego e Guariba",
+   "tipo": "Mudança de fase na mineração",
+   "texto": "Processo 871326/2026: requerimento de pesquisa → autorização de pesquisa",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2910800-A87597232D884A6A832B1207CCB95B7C",
+   "nome": "Comunidade Quilombola Fazenda Candeal Ii",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870013/2025 sobre o território: autorização de pesquisa (terras raras)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2911303-1FC6147815684C40BF4BA08C419DFDEE",
+   "nome": "Comunidade Remanescente de Quilombo de Barreiro Preto",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871549/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2911303-E7B4A0BDF0F74F8395018D6B057847FE",
+   "nome": "Comunidade Remanescente de Quilombo (Crq) Mato Grosso",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871532/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2911303-EC9FC4807E8F4B73827D9780F579407D",
+   "nome": "Comunidade Remanescente de Quilombo de Gregório e Silverio",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871562/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2911303-EC9FC4807E8F4B73827D9780F579407D",
+   "nome": "Comunidade Remanescente de Quilombo de Gregório e Silverio",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871581/2026 sobre o território: requerimento de lavra garimpeira (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2913002-2792C5487ECF47BF813AA625C9321717",
+   "nome": "Território Remanescente Quilombola de Riachão",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871619/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2917508-1FE96876521944D7A39144F2B060E356",
+   "nome": "Comunidade Quilombola Malhadinha de Dentro",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870641/2025 sobre o território: autorização de pesquisa (areia)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2917508-79AB0BB54B0C4D52A4286C37D0B3550B",
+   "nome": "Comunidade Quilombola Alto Alegre",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871530/2026 sobre o território: requerimento de pesquisa (cassiterita)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2921401-59556085CC174AF695D46A10C7254199",
+   "nome": "Comunidade Quilombola Boca do Mato",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871028/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2921807-EC2D497E26984120B16E7D2F437BF1CC",
+   "nome": "Territorio Remanescente Quilombola Sao Domingos",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871633/2026 sobre o território: requerimento de pesquisa (granito)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2921807-EC2D497E26984120B16E7D2F437BF1CC",
+   "nome": "Territorio Remanescente Quilombola Sao Domingos",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871655/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2921807-EC2D497E26984120B16E7D2F437BF1CC",
+   "nome": "Territorio Remanescente Quilombola Sao Domingos",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871657/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2922052-4560817D622F41AC83ACADAB47E3E1B2",
+   "nome": "Comunidade Remanescente de Quilombo de Lagoa Damasceno",
+   "tipo": "Mudança de fase na mineração",
+   "texto": "Processo 871404/2026: requerimento de pesquisa → autorização de pesquisa",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2923209-B0BFAC045DD14D7BA82A6DA3BAEBB8C0",
+   "nome": "Assoc Com Varzea da Pedra Ii",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870933/2007 sobre o território: requerimento de lavra (quartzito)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2929255-3248FF6E46DF4CDB834D560F3150C438",
+   "nome": "Comunidade Remanescente de Quilombo de Caroazal",
+   "tipo": "Mudança de fase na mineração",
+   "texto": "Processo 871382/2026: requerimento de pesquisa → autorização de pesquisa",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "BA-2929909-D1CDCA0E7C654F6F912B7F0E78C2551D",
+   "nome": "Territorio Remanescente Quilombola de Morro Redondo e Vizinhanca",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871619/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Barra",
+   "nome": "TI Barra",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 872321/2015 sobre o território: autorização de pesquisa (areia)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Barra",
+   "nome": "TI Barra",
+   "tipo": "Mudança de situação",
+   "texto": "Sem conflito ou ameaça identificados → Ameaça territorial",
+   "nivel": 1,
+   "grave": true
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Caramuru/Paraguassu",
+   "nome": "TI Caramuru/Paraguassu",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870312/2001 sobre o território: autorização de pesquisa (granito)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Kiriri",
+   "nome": "TI Kiriri",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 870552/2026 sobre o território: requerimento de pesquisa (salgema)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Tumbalalá",
+   "nome": "TI Tumbalalá",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871611/2026 sobre o território: requerimento de pesquisa (minério de ferro)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Tumbalalá",
+   "nome": "TI Tumbalalá",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871612/2026 sobre o território: requerimento de pesquisa (minério de ferro)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Tupinambá de Belmonte",
+   "nome": "TI Tupinambá de Belmonte",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871599/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Tupinambá de Belmonte",
+   "nome": "TI Tupinambá de Belmonte",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871600/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "ti:Tupinambá de Belmonte",
+   "nome": "TI Tupinambá de Belmonte",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871601/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "qu:Torrinha",
+   "nome": "Torrinha",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871561/2026 sobre o território: requerimento de pesquisa (areia)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "qu:Boa Vista do Pixaim",
+   "nome": "Boa Vista do Pixaim",
+   "tipo": "Mudança de fase na mineração",
+   "texto": "Processo 871273/2026: requerimento de pesquisa → autorização de pesquisa",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-11-30",
+   "id": "qu:Morro Redondo",
+   "nome": "Morro Redondo",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871619/2026 sobre o território: requerimento de pesquisa (minério de manganês)",
+   "nivel": 1,
+   "grave": false
+  }
+ ],
  "atualizadoEm": "2026-11-30",
  "ultimaExecucao": {
   "data": "2026-11-30",
-  "novos": 0,
-  "graves": 0
+  "novos": 37,
+  "graves": 1
  }
 }

@@ -6,18 +6,16 @@
   "mineracao": {
    "nome": "Processos minerários",
    "fonte": "ANM – SIGMINE",
-   "dataLeitura": "2026-10-23",
+   "dataLeitura": "2026-11-30",
    "frequencia": "mensal",
-   "auto": true,
-   "falhaEm": "2026-11-30"
+   "auto": true
   },
   "cefir": {
    "nome": "CEFIR coletivos (PCT e assentamentos no CAR)",
    "fonte": "SICAR (limites) e INEMA/GeoBahia (nomes, segmento e famílias)",
-   "dataLeitura": "2026-11-13",
+   "dataLeitura": "2026-11-30",
    "frequencia": "mensal",
-   "auto": true,
-   "falhaEm": "2026-11-30"
+   "auto": true
   },
   "energia": {
    "nome": "Parques eólicos, usinas solares, linhas de transmissão e subestações",
@@ -65,6 +63,17 @@
   "verificadoEm": "2026-11-30"
  },
  "execucoes": [
+  {
+   "data": "2026-11-30",
+   "modo": "mensal",
+   "ok": [
+    "mineracao: 32218 processos",
+    "cefir: 1552 CEFIR coletivos pelo SICAR; o INEMA não respondeu, então nomes, segmentos e famílias continuam os da leitura anterior (precisa rodar no computador para atualizar os nomes)",
+    "energia: sem mudanças nas camadas da EPE"
+   ],
+   "falhas": [],
+   "avisos": []
+  },
   {
    "data": "2026-11-30",
    "modo": "mensal",
