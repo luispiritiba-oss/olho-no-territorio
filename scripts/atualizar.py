@@ -19,8 +19,10 @@ import hashlib
 import json
 import math
 import os
+import ssl
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -51,6 +53,65 @@ def hoje():
     return dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).strftime("%Y-%m-%d")
 
 
+_EXTRA_CA = {}
+
+
+def _ctx(host=None):
+    """Conexão https com conferência do certificado sempre ligada. Aceita a configuração antiga de
+    alguns servidores do governo (cifras e renegociação legadas) e, quando o servidor não manda o
+    certificado intermediário, acrescenta esse intermediário (baixado do endereço que o próprio
+    certificado indica); a cadeia ainda precisa terminar numa autoridade confiável."""
+    try:
+        import certifi
+        c = ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        c = ssl.create_default_context()
+    try:
+        c.set_ciphers("DEFAULT:@SECLEVEL=1")
+    except ssl.SSLError:
+        pass
+    c.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+    for pem in _EXTRA_CA.get(host, []):
+        c.load_verify_locations(cadata=pem)
+    return c
+
+
+def _completar_cadeia(host):
+    """Lê o endereço do certificado intermediário (campo AIA 'CA Issuers') e o baixa."""
+    from cryptography import x509
+    from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
+    from cryptography.hazmat.primitives.serialization import Encoding
+    pems, cert = [], x509.load_pem_x509_certificate(ssl.get_server_certificate((host, 443)).encode())
+    for _ in range(3):
+        try:
+            aia = cert.extensions.get_extension_for_oid(ExtensionOID.AUTHORITY_INFORMATION_ACCESS).value
+        except x509.ExtensionNotFound:
+            break
+        urls = [a.access_location.value for a in aia if a.access_method == AuthorityInformationAccessOID.CA_ISSUERS]
+        if not urls:
+            break
+        raw = urllib.request.urlopen(urllib.request.Request(urls[0], headers=UA), timeout=60).read()
+        try:
+            cert = x509.load_der_x509_certificate(raw)
+        except ValueError:
+            cert = x509.load_pem_x509_certificate(raw)
+        pems.append(cert.public_bytes(Encoding.PEM).decode())
+        if cert.issuer == cert.subject:
+            break
+    _EXTRA_CA[host] = pems
+
+
+def _abrir(url, h, timeout):
+    host = url.split("/")[2]
+    try:
+        return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout, context=_ctx(host))
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" not in str(e) or host in _EXTRA_CA:
+            raise
+    _completar_cadeia(host)
+    return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout, context=_ctx(host))
+
+
 def get_json(url, params=None, headers=None, tentativas=3, timeout=120):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
@@ -59,7 +120,7 @@ def get_json(url, params=None, headers=None, tentativas=3, timeout=120):
     err = None
     for i in range(tentativas):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+            with _abrir(url, h, timeout) as r:
                 j = json.loads(r.read().decode("utf-8"))
             if isinstance(j, dict) and j.get("error"):
                 raise RuntimeError(str(j["error"])[:200])
