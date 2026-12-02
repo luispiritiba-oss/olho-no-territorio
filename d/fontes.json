@@ -1,19 +1,19 @@
 {
- "versao": "2026-11-30",
- "atualizadoEm": "2026-11-30",
- "proximaAtualizacao": "2026-12-01",
+ "versao": "2026-12-02",
+ "atualizadoEm": "2026-12-02",
+ "proximaAtualizacao": "2027-01-01",
  "bases": {
   "mineracao": {
    "nome": "Processos minerários",
    "fonte": "ANM – SIGMINE",
-   "dataLeitura": "2026-11-30",
+   "dataLeitura": "2026-12-02",
    "frequencia": "mensal",
    "auto": true
   },
   "cefir": {
    "nome": "CEFIR coletivos (PCT e assentamentos no CAR)",
    "fonte": "SICAR (limites) e INEMA/GeoBahia (nomes, segmento e famílias)",
-   "dataLeitura": "2026-11-30",
+   "dataLeitura": "2026-12-02",
    "frequencia": "mensal",
    "auto": true
   },
@@ -60,9 +60,21 @@
   "colecao": 11,
   "ultimoAno": 2025,
   "fogoColecao": 5,
-  "verificadoEm": "2026-11-30"
+  "verificadoEm": "2026-12-02"
  },
  "execucoes": [
+  {
+   "data": "2026-12-02",
+   "modo": "tudo",
+   "ok": [
+    "mineracao: 32234 processos",
+    "cefir: 1552 CEFIR coletivos pelo SICAR; o INEMA não respondeu, então nomes, segmentos e famílias continuam os da leitura anterior (precisa rodar no computador para atualizar os nomes)",
+    "energia: sem mudanças nas camadas da EPE",
+    "mapbiomas: o MapBiomas ainda não publicou 2026"
+   ],
+   "falhas": [],
+   "avisos": []
+  },
   {
    "data": "2026-11-30",
    "modo": "mensal",

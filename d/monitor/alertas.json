@@ -1,6 +1,33 @@
 {
  "alertas": [
   {
+   "data": "2026-12-02",
+   "id": "BA-2921401-214974BB03394C57B84A977AB1A13DD6",
+   "nome": "Comunidade Quilombola Lagedo",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871028/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 2,
+   "grave": false
+  },
+  {
+   "data": "2026-12-02",
+   "id": "BA-2929800-87F4F276475D409BA1868E4479157BE9",
+   "nome": "Comunidade Quilombola Grota das Oliveiras",
+   "tipo": "Novo processo minerário",
+   "texto": "Novo processo minerário 871028/2026 sobre o território: requerimento de pesquisa (minério de ouro)",
+   "nivel": 1,
+   "grave": false
+  },
+  {
+   "data": "2026-12-02",
+   "id": "ti:Barra",
+   "nome": "TI Barra",
+   "tipo": "Mudança de situação",
+   "texto": "Ameaça territorial → Sem conflito ou ameaça identificados",
+   "nivel": 0,
+   "grave": false
+  },
+  {
    "data": "2026-11-30",
    "id": "BA-2900702-8BDEE96BDC514123B656A4B75B8C0D37",
    "nome": "Comunidade Quilombola Fazenda Cangula",
@@ -316,10 +343,10 @@
    "grave": false
   }
  ],
- "atualizadoEm": "2026-11-30",
+ "atualizadoEm": "2026-12-02",
  "ultimaExecucao": {
-  "data": "2026-11-30",
-  "novos": 35,
-  "graves": 1
+  "data": "2026-12-02",
+  "novos": 3,
+  "graves": 0
  }
 }
